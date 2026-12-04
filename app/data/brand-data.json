@@ -1,0 +1,369 @@
+{
+  "meta": {
+    "name": "El Tejaban by Miguel's",
+    "location": "Mérida, Zona Norte",
+    "opening": "Marzo 2027",
+    "tagline": "Cocina y Tequilería",
+    "history": "29 años de historia de Miguel's"
+  },
+  "colors": {
+    "barro": {
+      "primary": "#C4502E",
+      "primaryName": "Barro cocido",
+      "dark": "#7E2F18",
+      "darkName": "Oscuro",
+      "light": "#F3F1EA",
+      "lightName": "Cal",
+      "accent": "#1F3A4D",
+      "accentName": "Talavera"
+    },
+    "talavera": {
+      "primary": "#1F3A4D",
+      "primaryName": "Cobalto",
+      "secondary": "#5E95A4",
+      "secondaryName": "Agua",
+      "light": "#F3F1EA",
+      "lightName": "Cal",
+      "accent": "#C4502E",
+      "accentName": "Barro"
+    },
+    "noche": {
+      "primary": "#2A251E",
+      "primaryName": "Noche",
+      "accent": "#C5994E",
+      "accentName": "Oro",
+      "light": "#F3F1EA",
+      "lightName": "Cal",
+      "secondary": "#C4502E",
+      "secondaryName": "Barro"
+    },
+    "toldo": {
+      "primary": "#C4502E",
+      "primaryName": "Barro cocido",
+      "dark": "#2A251E",
+      "darkName": "Tizne",
+      "light": "#F3F1EA",
+      "lightName": "Fondo y rayas",
+      "accent": "#7E2F18",
+      "accentName": "Segundo bloque"
+    }
+  },
+  "directions": [
+    {
+      "id": "barro",
+      "name": "Barro",
+      "subtitle": "La marca de siempre, más ordenada",
+      "concept": "Lo que ya funciona, sin lo que sobra.",
+      "description": "Se conservan el ícono, el terracota y la talavera. La paleta baja de 10 colores a 4 y el nombre se ordena en una sola línea.",
+      "audience": "Clientes que ya conocen Miguel's y familias de Zona Norte que buscan un lugar cálido y reconocible.",
+      "risk": "Es la de menor sorpresa: puede leerse como la misma marca de Campeche.",
+      "stays": "Ícono, terracota, Montserrat y talavera.",
+      "changes": "Sale el 59. Salen los verdes y celestes.",
+      "new": "Patrón de tejas y nombre en una línea.",
+      "typography": "Títulos y textos: Gotham / Montserrat.",
+      "pattern": "Patrón de tejas, tomado del nombre: un tejabán es un techo de tejas. Va en franjas, nunca en toda la pieza.",
+      "voice": [
+        "Cálida",
+        "Orgullosa",
+        "Hospitalaria"
+      ],
+      "taglines": [
+        "El sabor de Jalisco, ahora en Mérida.",
+        "La tradición se comparte en la mesa."
+      ],
+      "photography": "Fotos con luz cálida, mesa de madera y platos de barro.",
+      "applications": [
+        "Menú",
+        "Letrero de fachada",
+        "Mantel individual",
+        "Bolsa para llevar",
+        "Posavasos",
+        "Delantal del equipo",
+        "Mensaje de WhatsApp"
+      ]
+    },
+    {
+      "id": "talavera",
+      "name": "Talavera",
+      "subtitle": "El azulejo como sistema",
+      "concept": "Una loseta que se repite hasta hacer pared.",
+      "description": "El ícono se encierra en una loseta. Repetida en cobalto, cal y un toque de barro, forma el patrón de toda la marca.",
+      "audience": "Público que valora el diseño y lo artesanal: residentes de Zona Norte y visitantes que comparten el lugar en redes.",
+      "risk": "Pierde la calidez del barro, y el patrón cansa si se usa en exceso.",
+      "stays": "Ícono, Montserrat, talavera; barro como acento.",
+      "changes": "El azul pasa de acento a color principal.",
+      "new": "La loseta como logo y patrón. Sirve también para un muro real de azulejo.",
+      "typography": "Títulos y textos: Gotham / Montserrat.",
+      "pattern": "El patrón se arma repitiendo la loseta en tres colores. Se usa en dosis, con mucha cal alrededor.",
+      "voice": [
+        "Artesanal",
+        "Cuidada",
+        "Serena"
+      ],
+      "taglines": [
+        "Honramos la tradición, servimos el presente.",
+        "Cada mesa, una pieza."
+      ],
+      "photography": "Platos vistos desde arriba sobre azulejo o cal, con mucha luz.",
+      "applications": [
+        "Menú",
+        "Letrero de fachada",
+        "Mantel individual",
+        "Papel de envolver",
+        "Posavasos",
+        "Delantal del equipo",
+        "Mensaje de WhatsApp"
+      ]
+    },
+    {
+      "id": "noche",
+      "name": "Noche y Oro",
+      "subtitle": "La tequilería al frente",
+      "concept": "La cena como salida de noche.",
+      "description": "Fondo oscuro, ícono en oro y una letra serif con peso. La barra de tequila y mezcal es la protagonista.",
+      "audience": "Parejas y grupos de 30 a 50 años que salen a cenar y beber. Eventos privados y corporativos.",
+      "risk": "Se aleja del tono familiar y de la comida de día.",
+      "stays": "Ícono, barro como acento, Montserrat en textos.",
+      "changes": "Fondo oscuro. El oro reemplaza al terracota.",
+      "new": "Letra serif para el nombre y marco tipo etiqueta.",
+      "typography": "Títulos: serif de alto contraste. Textos: Gotham / Montserrat.",
+      "pattern": "En lugar de patrón, un marco doble tipo etiqueta de botella y líneas finas en oro, como duelas de barrica.",
+      "voice": [
+        "Segura",
+        "Sobria",
+        "De pocas palabras"
+      ],
+      "taglines": [
+        "La noche empieza con un caballito.",
+        "29 años sirviendo la misma hospitalidad."
+      ],
+      "photography": "Luz baja, barra, copitas y brillo de botella.",
+      "applications": [
+        "Menú",
+        "Letrero de fachada",
+        "Etiqueta de tequila propio",
+        "Posavasos",
+        "Delantal del equipo",
+        "Mensaje de WhatsApp"
+      ]
+    },
+    {
+      "id": "toldo",
+      "name": "Toldo",
+      "subtitle": "Tex-Mex sin pena",
+      "concept": "Grande, directo y alegre.",
+      "description": "El nombre se apila en bloques de color, como letrero pintado, con rayas de toldo. Los doodles del manual se usan grandes, como estampas.",
+      "audience": "Familias, grupos de amigos y el público de Estados Unidos y Canadá que ya conoce y busca ese sabor.",
+      "risk": "Es la menos premium: hay que cuidar que no parezca cadena.",
+      "stays": "Ícono, terracota, Montserrat y doodles.",
+      "changes": "El nombre deja la línea fina y se vuelve bloque.",
+      "new": "Rayas de toldo y sellos tipo estampa.",
+      "typography": "Títulos: bloques. Textos: Gotham / Montserrat.",
+      "pattern": "Rayas de toldo y sellos tipo estampa. Los doodles del manual se usan grandes, uno por pieza.",
+      "voice": [
+        "Directa",
+        "Alegre",
+        "Generosa"
+      ],
+      "taglines": [
+        "Porciones como las de antes.",
+        "Fajitas y tequila."
+      ],
+      "photography": "Platos abundantes en primer plano, con color saturado.",
+      "applications": [
+        "Menú",
+        "Cartel",
+        "Mantel individual",
+        "Bolsa para llevar",
+        "Posavasos",
+        "Delantal del equipo",
+        "Mensaje de WhatsApp"
+      ]
+    }
+  ],
+  "logos": {
+    "new": [
+      {
+        "id": "6a",
+        "name": "Tejas",
+        "concept": "Un techo hecho de tejas.",
+        "description": "Seis tejas iguales, apiladas en tres hileras, forman la silueta de un techo.",
+        "why": "Tejabán significa techo de tejas. Es la idea más directa y la única que sale del nombre mismo.",
+        "goodFor": "Quieren un símbolo nuevo, limpio y fácil de llevar a muros, pisos y empaques.",
+        "warning": "Es abstracto: sin el nombre al lado, al principio no se asocia con un restaurante.",
+        "sizeTest": "Se reconoce en los tres tamaños. A 20 px se usa la versión de tres tejas."
+      },
+      {
+        "id": "6b",
+        "name": "Moderno",
+        "concept": "El techo, nada más.",
+        "description": "Solo la silueta del techo del ícono original, como acento sobre el nombre. Todo lo demás se quita.",
+        "why": "Los restaurantes premium reducen su marca al mínimo. El techo conecta con el nombre sin necesitar más.",
+        "goodFor": "Buscan un logo actual, limpio y fácil de usar en cualquier tamaño y material.",
+        "warning": "Pierde al charro por completo. Es moderno pero menos memorable al principio.",
+        "sizeTest": "Se lee bien en los tres tamaños: a 20 px queda solo el techo."
+      },
+      {
+        "id": "6c",
+        "name": "Caballito",
+        "concept": "Cocina y tequilería en un solo dibujo.",
+        "description": "Un caballito de tequila bajo el techo. El vaso lleva una línea de nivel.",
+        "why": "El nombre completo promete dos cosas, y el logo actual no muestra ninguna de las dos.",
+        "goodFor": "Quieren que la barra de tequila sea parte central de la identidad.",
+        "warning": "Inclina la marca hacia el bar. Es menos adecuado si el foco es la comida familiar.",
+        "sizeTest": "A 20 px el vaso pierde el detalle, pero la silueta de techo y vaso se mantiene."
+      },
+      {
+        "id": "6d",
+        "name": "Arcos",
+        "concept": "La entrada de la hacienda.",
+        "description": "Tres arcos sobre una línea, con el del centro más alto: una puerta entre dos ventanas.",
+        "why": "El concepto es una hacienda jalisciense, y Yucatán también es tierra de haciendas.",
+        "goodFor": "El local tendrá arcos o corredor, y buscan un tono más elegante.",
+        "warning": "Los arcos son un recurso común. La diferencia la darán el color y la letra.",
+        "sizeTest": "Se reconoce en los tres tamaños."
+      },
+      {
+        "id": "6f",
+        "name": "Firma",
+        "concept": "El nombre, firmado por Miguel.",
+        "description": "Nombre en letra serif de alto contraste. 'by Miguel's' crece y pasa a cursiva como firma.",
+        "why": "Es el camino de la alta cocina: nombre, buena letra y nada más.",
+        "goodFor": "Quieren el tono más sobrio y elegante.",
+        "warning": "Es la que menos se diferencia por sí sola.",
+        "sizeTest": "Como ícono se usa la inicial en un círculo."
+      }
+    ],
+    "adjustments": [
+      {
+        "id": "5a",
+        "name": "Reequilibrado",
+        "concept": "El mismo logo, bien armado.",
+        "description": "Nombre en una sola línea, 'by Miguel's' ocupa el lugar del 59.",
+        "why": "Al quitar el 59, el logo perdió su pieza más pesada. Esta opción devuelve el equilibrio.",
+        "goodFor": "Quieren continuidad total y una aprobación rápida.",
+        "warning": "No resuelve los tamaños chicos: el ícono sigue siendo muy detallado."
+      },
+      {
+        "id": "5b",
+        "name": "Eje central",
+        "concept": "El ícono se sostiene solo en el centro.",
+        "description": "Ícono centrado, nombre con más espacio entre letras, 'by Miguel's' entre dos líneas.",
+        "why": "El charro es vertical y simétrico. Centrado se lee como escudo.",
+        "goodFor": "El uso principal será fachada, menú y redes.",
+        "warning": "Ocupa más alto. Para la web hace falta además una versión horizontal."
+      },
+      {
+        "id": "5c",
+        "name": "Solo el techo",
+        "concept": "Menos dibujo, más nombre.",
+        "description": "Del ícono queda solo el techo. El nombre crece y se vuelve protagonista.",
+        "why": "Las marcas de restaurante más premium usan casi solo el nombre.",
+        "goodFor": "Buscan subir de categoría y verse más actuales.",
+        "warning": "El logo pierde personalidad si el charro no aparece en el resto."
+      },
+      {
+        "id": "5d",
+        "name": "El charro",
+        "concept": "El personaje es lo que nadie más tiene.",
+        "description": "El charro se vuelve sello circular. Nombre aparte, en peso grueso.",
+        "why": "Un techo lo puede tener cualquier restaurante; este personaje no.",
+        "goodFor": "Quieren una marca con carácter y fácil de recordar.",
+        "warning": "Es menos sobria, y el personaje necesita reglas claras de uso."
+      },
+      {
+        "id": "5e",
+        "name": "Emblema",
+        "concept": "Un sello para colgar en la puerta.",
+        "description": "Todo encerrado en placa con forma de arco.",
+        "why": "Formato clásico de cantinas y casas tequileras.",
+        "goodFor": "Letrero colgante, uniformes bordados y botellas propias.",
+        "warning": "Necesita una versión reducida sin texto para tamaños chicos."
+      },
+      {
+        "id": "5f",
+        "name": "Miguel's al frente",
+        "concept": "29 años pesan más que un nombre nuevo.",
+        "description": "Se invierte la jerarquía: Miguel's es el nombre grande.",
+        "why": "La trayectoria está en Miguel's: casi 29 años.",
+        "goodFor": "Apoyarse en la historia y la clientela de Miguel's.",
+        "warning": "En la práctica cambia el nombre comercial."
+      },
+      {
+        "id": "5g",
+        "name": "Mínimo",
+        "concept": "El mismo ícono, casi invisible.",
+        "description": "El ícono se reduce a marca de agua. El nombre crece y lleva todo el peso.",
+        "why": "Cuando un ícono es detallado, achicarlo lo simplifica sin redibujarlo.",
+        "goodFor": "Versión digital y redes. Es la más fácil de reproducir.",
+        "warning": "El ícono se pierde en tamaños muy chicos."
+      },
+      {
+        "id": "5h",
+        "name": "Tarjeta",
+        "concept": "Todo en una caja.",
+        "description": "Ícono y nombre dentro de un marco rectangular limpio, como tarjeta de presentación.",
+        "why": "El marco contiene y ordena. Funciona como sello en cualquier pieza.",
+        "goodFor": "Papelería, etiquetas, uniforme bordado.",
+        "warning": "El marco limita: en fachada puede verse chico."
+      },
+      {
+        "id": "5i",
+        "name": "Premium",
+        "concept": "El logo de siempre, con traje nuevo.",
+        "description": "El ícono original con tipografía serif y doble marco tipo etiqueta de tequila.",
+        "why": "La letra serif sube la percepción de categoría sin cambiar el ícono.",
+        "goodFor": "Carta de tequilas, eventos privados, etiquetas premium.",
+        "warning": "El contraste entre el ícono informal y la letra elegante puede sentirse raro."
+      }
+    ]
+  },
+  "recommendations": [
+    {
+      "name": "La Segura",
+      "subtitle": "La misma marca, ordenada",
+      "logo": "5b",
+      "direction": "barro",
+      "description": "Conserva el ícono y el terracota. La más rápida de aprobar y producir para marzo."
+    },
+    {
+      "name": "La Recomendada",
+      "subtitle": "Un símbolo nuevo que sale del nombre",
+      "logo": "6a",
+      "direction": "barro",
+      "description": "El logo de tejas y el patrón de tejas son la misma idea. Resuelve los tamaños chicos."
+    },
+    {
+      "name": "La Atrevida",
+      "subtitle": "Tequilería de noche",
+      "logo": "6f",
+      "direction": "noche",
+      "description": "Nombre en letra serif, fondo oscuro y oro. La que más sube de categoría."
+    }
+  ],
+  "diagnostic": {
+    "title": "Qué pasa cuando solo se borra el 59",
+    "issues": [
+      {
+        "label": "El ícono es muy detallado",
+        "detail": "En tamaños chicos (redes, favicon, bordado) se vuelve una mancha."
+      },
+      {
+        "label": "EL queda solo",
+        "detail": "Ocupa una línea entera con muy poco peso."
+      },
+      {
+        "label": "El 59 dejó un hueco",
+        "detail": "Era la pieza más gruesa del logo. Sin él, el conjunto se carga hacia el ícono."
+      },
+      {
+        "label": "by Miguel's no tiene lugar",
+        "detail": "Hoy se agrega donde cabe, sin tamaño ni posición definidos."
+      },
+      {
+        "label": "Dos trazos distintos",
+        "detail": "El ícono es de línea gruesa y las letras son finas: no parecen dibujados juntos."
+      }
+    ]
+  }
+}
