@@ -42,7 +42,7 @@ export default function LogoGrid() {
           marginBottom: 8,
         }}
       >
-        Del logo sin &laquo;59&raquo; a ocho propuestas
+        Del logo sin &laquo;59&raquo; a once propuestas
       </h2>
       <p style={{ fontSize: 14, color: "#4A4A4A", marginBottom: 32 }}>
         Ajustes sobre el icono existente, sin el numero.

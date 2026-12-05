@@ -281,6 +281,33 @@
         "warning": "En la práctica cambia el nombre comercial."
       },
       {
+        "id": "5j",
+        "name": "Techo + nombre",
+        "concept": "Solo la parte más simple del ícono.",
+        "description": "Se queda solo con el techo del ícono original. El nombre crece y la composición se limpia.",
+        "why": "El techo es la forma más geométrica y reproducible del ícono. Funciona en cualquier tamaño.",
+        "goodFor": "Favicon, bordado, sellos pequeños. Es la versión más escalable.",
+        "warning": "Pierde al charro, que es lo que más diferencia a la marca."
+      },
+      {
+        "id": "5k",
+        "name": "Charro solo",
+        "concept": "El personaje sin el techo.",
+        "description": "Solo la silueta del charro, sin el techo ni los detalles arquitectónicos. Nombre al lado.",
+        "why": "El charro es el elemento más único. Sin el techo se ve más limpio y moderno.",
+        "goodFor": "Quieren mantener el personaje pero con un look más actual.",
+        "warning": "Sin el techo pierde la referencia al tejabán."
+      },
+      {
+        "id": "5l",
+        "name": "Limpio",
+        "concept": "El mismo logo, sin nada extra.",
+        "description": "El ícono completo centrado con el nombre debajo. Sin líneas, sin marcos, sin decoración.",
+        "why": "La versión más directa: solo ícono y nombre. Nada que distraiga.",
+        "goodFor": "La versión más simple para aprobar rápido y usar en todo.",
+        "warning": "Es tan simple que necesita buen color y contexto para lucir."
+      },
+      {
         "id": "5g",
         "name": "Mínimo",
         "concept": "El mismo ícono, casi invisible.",

@@ -6,7 +6,7 @@ const steps = [
     number: "1",
     title: "Elijan un logo",
     description:
-      "De los 13 que siguen: 5 son nuevos y 8 son ajustes del actual sin el 59.",
+      "De los 16 que siguen: 5 son nuevos y 11 son ajustes del actual sin el 59.",
   },
   {
     number: "2",
@@ -18,7 +18,7 @@ const steps = [
     number: "3",
     title: "Se combinan",
     description:
-      "El logo elegido toma los colores y el patrón de la dirección. 52 combinaciones posibles.",
+      "El logo elegido toma los colores y el patrón de la dirección. 64 combinaciones posibles.",
   },
 ];
 
@@ -236,7 +236,7 @@ export default function GuideSection() {
           marginBottom: 20,
         }}
       >
-        Los 13 logos de un vistazo
+        Los 16 logos de un vistazo
       </h2>
 
       {/* New logos row */}
@@ -393,7 +393,7 @@ export default function GuideSection() {
             Que es definitivo
           </p>
           <p style={{ fontSize: 13, color: "#4A4A4A", lineHeight: 1.5 }}>
-            Los 13 conceptos de logo y las 4 direcciones de marca están definidos.
+            Los 16 conceptos de logo y las 4 direcciones de marca están definidos.
           </p>
         </div>
         <div style={{ background: "#FBFAF7", padding: "16px 20px" }}>

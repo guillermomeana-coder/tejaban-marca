@@ -103,6 +103,36 @@ export default function LogoVisual({ logoId, size = 80 }: LogoVisualProps) {
         </div>
       );
 
+    case "5j": // Techo + nombre - solo el techo simplificado + nombre limpio
+      return (
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: size * 0.06 }}>
+          <IconMask width={size * 0.3} height={size * 0.18} color={color} svg="/svgs/tj-techo.svg" />
+          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 800, fontSize: size * 0.11, letterSpacing: "0.12em", textAlign: "center" }}>EL TEJABAN</span>
+          <div style={{ width: size * 0.4, height: 1, background: color, opacity: 0.25 }} />
+          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 500, fontSize: size * 0.045, letterSpacing: "0.2em", opacity: 0.5, textAlign: "center" }}>BY MIGUEL&apos;S</span>
+        </div>
+      );
+
+    case "5k": // Charro solo - solo el charro + nombre horizontal
+      return (
+        <div style={{ display: "flex", alignItems: "center", gap: size * 0.1 }}>
+          <IconMask width={size * 0.2} height={size * 0.3} color={color} svg="/svgs/tj-charro.svg" />
+          <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+            <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 800, fontSize: size * 0.1, letterSpacing: "0.1em" }}>EL TEJABAN</span>
+            <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 400, fontSize: size * 0.05, letterSpacing: "0.15em", opacity: 0.5 }}>by Miguel&apos;s</span>
+          </div>
+        </div>
+      );
+
+    case "5l": // Limpio - icono completo sin adornos, lo más simple posible
+      return (
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: size * 0.04 }}>
+          <IconMask width={size * 0.22} height={size * 0.33} color={color} />
+          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 800, fontSize: size * 0.1, letterSpacing: "0.14em", textAlign: "center" }}>EL TEJABAN</span>
+          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 400, fontSize: size * 0.045, letterSpacing: "0.18em", opacity: 0.45, textAlign: "center" }}>by Miguel&apos;s</span>
+        </div>
+      );
+
     case "5g": // Mínimo - tiny icon accent above clean modern type
       return (
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: size * 0.04 }}>
