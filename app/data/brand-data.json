@@ -254,15 +254,6 @@
         "warning": "Ocupa más alto. Para la web hace falta además una versión horizontal."
       },
       {
-        "id": "5c",
-        "name": "Solo el techo",
-        "concept": "Menos dibujo, más nombre.",
-        "description": "Del ícono queda solo el techo. El nombre crece y se vuelve protagonista.",
-        "why": "Las marcas de restaurante más premium usan casi solo el nombre.",
-        "goodFor": "Buscan subir de categoría y verse más actuales.",
-        "warning": "El logo pierde personalidad si el charro no aparece en el resto."
-      },
-      {
         "id": "5d",
         "name": "El charro",
         "concept": "El personaje es lo que nadie más tiene.",

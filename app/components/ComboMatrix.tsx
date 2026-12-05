@@ -92,7 +92,7 @@ export default function ComboMatrix() {
         Matriz de combinaciones
       </h2>
       <p style={{ fontSize: 14, color: "#4A4A4A", marginBottom: 32 }}>
-        14 logos × 4 direcciones = 56 opciones. Cada celda muestra el logo con los colores y el patrón de la dirección.
+        13 logos × 4 direcciones = 52 opciones. Cada celda muestra el logo con los colores y el patrón de la dirección.
       </p>
 
       {/* Grid */}

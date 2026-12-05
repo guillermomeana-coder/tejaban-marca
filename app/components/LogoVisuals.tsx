@@ -52,15 +52,6 @@ export default function LogoVisual({ logoId, size = 80 }: LogoVisualProps) {
         </div>
       );
 
-    case "5c": // Solo el techo
-      return (
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: size * 0.04 }}>
-          <IconMask width={size * 0.25} height={size * 0.15} color={color} svg="/svgs/tj-techo.svg" />
-          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 800, fontSize: size * 0.13, letterSpacing: "0.1em", textAlign: "center" }}>TEJABAN</span>
-          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 400, fontSize: size * 0.06, letterSpacing: "0.15em", opacity: 0.6, textAlign: "center" }}>by Miguel&apos;s</span>
-        </div>
-      );
-
     case "5d": // El charro - circular seal
       return (
         <div style={{ width: size, height: size, position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
