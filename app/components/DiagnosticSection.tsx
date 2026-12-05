@@ -4,8 +4,9 @@ export default function DiagnosticSection() {
   const { title, issues } = brandData.diagnostic;
 
   return (
-    <section id="diagnostico" style={{ paddingTop: 64, paddingBottom: 64 }}>
+    <section id="diagnostico" className="r-section" style={{ paddingTop: 64, paddingBottom: 64 }}>
       <div
+        className="r-1col"
         style={{
           display: "grid",
           gridTemplateColumns: "1fr 1fr",
@@ -23,6 +24,7 @@ export default function DiagnosticSection() {
             justifyContent: "center",
             alignItems: "center",
             position: "relative",
+            minHeight: 380,
           }}
         >
           <p
@@ -37,7 +39,7 @@ export default function DiagnosticSection() {
               opacity: 0.6,
             }}
           >
-            Logo actual &middot; Sin el numero
+            Logo actual &middot; Sin el n&uacute;mero
           </p>
 
           {/* Logo via CSS mask */}
@@ -49,22 +51,35 @@ export default function DiagnosticSection() {
               WebkitMask:
                 "url(/svgs/tj-icono.svg) center/contain no-repeat",
               mask: "url(/svgs/tj-icono.svg) center/contain no-repeat",
-              opacity: 0.3,
-              marginBottom: 20,
+              opacity: 0.55,
+            }}
+          />
+
+          {/* Guide ring that ties the numbered notes to the logo */}
+          <div
+            style={{
+              position: "absolute",
+              top: "50%",
+              left: "50%",
+              width: 264,
+              height: 264,
+              marginTop: -132,
+              marginLeft: -132,
+              border: "1px dashed rgba(243,241,234,0.35)",
+              borderRadius: "50%",
+              pointerEvents: "none",
             }}
           />
 
           {/* Annotation badges */}
           {issues.map((_, i) => {
             // Position badges around the logo area
-            const positions = [
-              { top: "25%", right: "12%" },
-              { top: "35%", left: "10%" },
-              { bottom: "40%", right: "15%" },
-              { bottom: "28%", left: "12%" },
-              { bottom: "15%", right: "20%" },
-            ];
-            const pos = positions[i] || positions[0];
+            // Evenly spaced on the guide ring, clockwise from the top right
+            const angle = ((-54 + i * (360 / issues.length)) * Math.PI) / 180;
+            const pos = {
+              top: `calc(50% + ${(Math.sin(angle) * 132 - 11).toFixed(1)}px)`,
+              left: `calc(50% + ${(Math.cos(angle) * 132 - 11).toFixed(1)}px)`,
+            };
             return (
               <div
                 key={i}
@@ -91,6 +106,7 @@ export default function DiagnosticSection() {
 
         {/* Right half: white with observations */}
         <div
+          className="r-pad"
           style={{
             background: "#FBFAF7",
             padding: "48px 40px",

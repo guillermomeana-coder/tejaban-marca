@@ -25,7 +25,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "El Tejaban by Miguel's — Propuestas de Marca",
   description:
-    "Guia interactiva de identidad visual. 11 logos, 4 direcciones, 44 combinaciones. Merida 2027.",
+    "Guía interactiva de identidad visual. 17 logos, 4 direcciones, 68 combinaciones. Mérida 2027.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

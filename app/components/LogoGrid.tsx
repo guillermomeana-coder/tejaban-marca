@@ -15,10 +15,10 @@ export default function LogoGrid() {
             marginBottom: 8,
           }}
         >
-          Cinco logos nuevos
+          Seis logos nuevos
         </h2>
         <p style={{ fontSize: 14, color: "#4A4A4A", marginBottom: 32 }}>
-          Conceptos que no parten del icono actual.
+          Conceptos que no parten del &iacute;cono actual.
         </p>
       </ScrollReveal>
 
@@ -49,7 +49,7 @@ export default function LogoGrid() {
           Del logo sin &laquo;59&raquo; a once propuestas
         </h2>
         <p style={{ fontSize: 14, color: "#4A4A4A", marginBottom: 32 }}>
-          Ajustes sobre el icono existente, sin el numero.
+          Ajustes sobre el &iacute;cono existente, sin el n&uacute;mero.
         </p>
       </ScrollReveal>
 

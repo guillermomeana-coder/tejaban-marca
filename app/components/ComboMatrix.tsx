@@ -95,9 +95,14 @@ export default function ComboMatrix() {
         17 logos × 4 direcciones = 68 opciones. Cada celda muestra el logo con los colores y el patrón de la dirección.
       </p>
 
+      <p className="r-only-mobile" style={{ fontSize: 12, fontWeight: 600, color: "#C4502E", marginBottom: 10 }}>
+        &#8594; Desliza la tabla hacia los lados para ver las 4 direcciones
+      </p>
+
       {/* Grid */}
-      <div style={{ overflowX: "auto" }}>
+      <div style={{ overflowX: "auto", border: "1px solid #D9D3C7" }}>
         <div
+          className="r-matrix"
           style={{
             display: "grid",
             gridTemplateColumns: "190px repeat(4, 1fr)",
@@ -107,7 +112,7 @@ export default function ComboMatrix() {
           }}
         >
           {/* Header row */}
-          <div style={{ background: "#E4E1DA", padding: "10px 12px" }} />
+          <div className="matrix-name" style={{ background: "#E4E1DA", padding: "10px 12px" }} />
           {directions.map((dir) => (
             <div
               key={dir.id}
@@ -136,6 +141,7 @@ export default function ComboMatrix() {
             <div key={logo.id} style={{ display: "contents" }}>
               {/* Left cell: logo name */}
               <div
+                className="matrix-name"
                 style={{
                   background: "#FBFAF7",
                   padding: "12px 14px",
@@ -144,7 +150,7 @@ export default function ComboMatrix() {
                   justifyContent: "center",
                 }}
               >
-                <p style={{ fontSize: 13, fontWeight: 700, color: "#2A251E" }}>
+                <p style={{ fontSize: 13, fontWeight: 700, color: "#2A251E", lineHeight: 1.3 }}>
                   <span
                     style={{
                       fontFamily: "var(--font-jetbrains), monospace",
@@ -194,11 +200,11 @@ export default function ComboMatrix() {
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        padding: "14px 0",
-                        minHeight: 64,
+                        padding: "14px 4px",
+                        minHeight: 84,
                       }}
                     >
-                      <LogoVisual logoId={logo.id} size={32} />
+                      <LogoVisual logoId={logo.id} size={46} />
                     </div>
                     {/* Pattern strip */}
                     <PatternStrip dirId={dir.id} />

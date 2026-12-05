@@ -14,10 +14,14 @@ interface LogoData {
 export default function LogoCard({ logo }: { logo: LogoData }) {
   return (
     <div
-      className="card-hover"
+      id={`logo-${logo.id}`}
+      className="card-hover logo-card"
       style={{
         background: "#FBFAF7",
         border: "1px solid #D9D3C7",
+        display: "flex",
+        flexDirection: "column",
+        height: "100%",
       }}
     >
       {/* Header */}
@@ -27,7 +31,8 @@ export default function LogoCard({ logo }: { logo: LogoData }) {
           padding: "16px 20px",
           display: "flex",
           alignItems: "baseline",
-          gap: 10,
+          flexWrap: "wrap",
+          gap: "4px 10px",
           borderBottom: "1px solid #D9D3C7",
         }}
       >
@@ -48,6 +53,7 @@ export default function LogoCard({ logo }: { logo: LogoData }) {
             fontWeight: 700,
             fontSize: 20,
             color: "#2A251E",
+            whiteSpace: "nowrap",
           }}
         >
           {logo.name}
@@ -58,6 +64,7 @@ export default function LogoCard({ logo }: { logo: LogoData }) {
             fontSize: 13,
             color: "#4A4A4A",
             marginLeft: "auto",
+            textAlign: "right",
           }}
         >
           {logo.concept}
@@ -73,12 +80,12 @@ export default function LogoCard({ logo }: { logo: LogoData }) {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            padding: "40px 20px",
+            padding: "36px 16px",
             color: "#2A251E",
-            minHeight: 180,
+            minHeight: 208,
           }}
         >
-          <LogoVisual logoId={logo.id} size={90} />
+          <LogoVisual logoId={logo.id} size={120} />
         </div>
         <div
           className="logo-preview-hover"
@@ -87,12 +94,12 @@ export default function LogoCard({ logo }: { logo: LogoData }) {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            padding: "40px 20px",
+            padding: "36px 16px",
             color: "#F3F1EA",
-            minHeight: 180,
+            minHeight: 208,
           }}
         >
-          <LogoVisual logoId={logo.id} size={90} />
+          <LogoVisual logoId={logo.id} size={120} />
         </div>
       </div>
 
@@ -101,11 +108,12 @@ export default function LogoCard({ logo }: { logo: LogoData }) {
         <div
           className="r-size-bar"
           style={{
-            padding: "12px 20px",
+            padding: "14px 20px",
             borderTop: "1px solid #D9D3C7",
             display: "flex",
+            flexWrap: "wrap",
             alignItems: "center",
-            gap: 24,
+            gap: "12px 28px",
           }}
         >
           <p
@@ -117,11 +125,12 @@ export default function LogoCard({ logo }: { logo: LogoData }) {
               color: "#4A4A4A",
               opacity: 0.5,
               whiteSpace: "nowrap",
+              flexBasis: "100%",
             }}
           >
-            Prueba de tamano
+            Prueba de tama&ntilde;o
           </p>
-          <div style={{ display: "flex", alignItems: "flex-end", gap: 20, color: "#2A251E" }}>
+          <div style={{ display: "flex", alignItems: "flex-end", gap: 22, color: "#2A251E" }}>
             <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
               <LogoVisual logoId={logo.id} size={64} />
               <span style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: 9, color: "#4A4A4A", opacity: 0.4 }}>64px</span>
@@ -135,14 +144,14 @@ export default function LogoCard({ logo }: { logo: LogoData }) {
               <span style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: 9, color: "#4A4A4A", opacity: 0.4 }}>20px</span>
             </div>
           </div>
-          <p className="r-size-text" style={{ fontSize: 12, color: "#4A4A4A", opacity: 0.6, marginLeft: "auto" }}>
+          <p className="r-size-text" style={{ fontSize: 12, color: "#4A4A4A", opacity: 0.7, flex: 1, minWidth: 160, lineHeight: 1.5 }}>
             {logo.sizeTest}
           </p>
         </div>
       )}
 
       {/* 2-column rationale: QUE SE HIZO + POR QUE */}
-      <div className="r-logo-preview" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1, background: "#D9D3C7" }}>
+      <div className="r-logo-preview" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1, background: "#D9D3C7", borderTop: "1px solid #D9D3C7", borderBottom: "1px solid #D9D3C7", flex: 1 }}>
         <div style={{ background: "#FBFAF7", padding: "16px 20px" }}>
           <p
             style={{
@@ -155,7 +164,7 @@ export default function LogoCard({ logo }: { logo: LogoData }) {
               marginBottom: 8,
             }}
           >
-            Que se hizo
+            Qu&eacute; se hizo
           </p>
           <p style={{ fontSize: 13, color: "#2A251E", lineHeight: 1.6 }}>
             {logo.description}
@@ -173,7 +182,7 @@ export default function LogoCard({ logo }: { logo: LogoData }) {
               marginBottom: 8,
             }}
           >
-            Por que
+            Por qu&eacute;
           </p>
           <p style={{ fontSize: 13, color: "#2A251E", lineHeight: 1.6 }}>
             {logo.why}

@@ -22,7 +22,7 @@ function MugMockup() {
           boxShadow: "0 6px 20px rgba(42,37,30,0.08)",
           color: "#C4502E",
         }}>
-          <LogoVisual logoId="6a" size={48} />
+          <LogoVisual logoId="6a" size={50} />
         </div>
         {/* Handle */}
         <div style={{
@@ -83,7 +83,7 @@ function FachadaMockup() {
           boxShadow: "0 2px 8px rgba(0,0,0,0.3)",
           color: "#C4502E",
         }}>
-          <LogoVisual logoId="6a" size={40} />
+          <LogoVisual logoId="6a" size={44} />
         </div>
         {/* Door */}
         <div style={{
@@ -125,7 +125,7 @@ function FachadaMockup() {
 function MenuMockup() {
   return (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
-      <p style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.15em", textTransform: "uppercase", color: "#4A4A4A", opacity: 0.5 }}>Menu</p>
+      <p style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.15em", textTransform: "uppercase", color: "#4A4A4A", opacity: 0.5 }}>Men&uacute;</p>
       <div style={{
         width: 130,
         height: 170,
@@ -142,7 +142,7 @@ function MenuMockup() {
       }}>
         {/* Logo at top */}
         <div style={{ color: "#C4502E", marginBottom: 12 }}>
-          <LogoVisual logoId="6a" size={36} />
+          <LogoVisual logoId="6a" size={38} />
         </div>
         {/* Divider */}
         <div style={{ width: 50, height: 1, background: "#D9D3C7", marginBottom: 12 }} />
@@ -176,8 +176,8 @@ function PhoneMockup() {
     <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 12 }}>
       <p style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.15em", textTransform: "uppercase", color: "#4A4A4A", opacity: 0.5 }}>Instagram</p>
       <div style={{
-        width: 120,
-        height: 200,
+        width: 132,
+        height: 216,
         background: "#1a1a1a",
         borderRadius: 20,
         position: "relative",
@@ -224,15 +224,15 @@ function PhoneMockup() {
           </div>
           {/* Profile section */}
           <div style={{
-            padding: "10px 10px 8px",
+            padding: "10px 8px 8px",
             display: "flex",
             alignItems: "center",
-            gap: 8,
+            gap: 6,
           }}>
             {/* Avatar with logo */}
             <div style={{
-              width: 36,
-              height: 36,
+              width: 34,
+              height: 34,
               borderRadius: "50%",
               background: "#C4502E",
               display: "flex",
@@ -241,14 +241,14 @@ function PhoneMockup() {
               flexShrink: 0,
               color: "#F3F1EA",
             }}>
-              <LogoVisual logoId="6a" size={16} />
+              <LogoVisual logoId="6a" size={24} markOnly />
             </div>
             {/* Stats */}
-            <div style={{ display: "flex", gap: 6, flex: 1, justifyContent: "space-around" }}>
+            <div style={{ display: "flex", gap: 4, flex: 1, justifyContent: "space-between", minWidth: 0 }}>
               {["12", "1.2K", "340"].map((n, i) => (
                 <div key={i} style={{ textAlign: "center" }}>
                   <p style={{ fontSize: 7, fontWeight: 700, color: "#2A251E" }}>{n}</p>
-                  <p style={{ fontSize: 5, color: "#4A4A4A" }}>{["Posts", "Seguidores", "Siguiendo"][i]}</p>
+                  <p style={{ fontSize: 4.5, color: "#4A4A4A", whiteSpace: "nowrap" }}>{["Posts", "Seguidores", "Siguiendo"][i]}</p>
                 </div>
               ))}
             </div>
@@ -256,7 +256,7 @@ function PhoneMockup() {
           {/* Bio */}
           <div style={{ padding: "0 10px 8px" }}>
             <p style={{ fontSize: 5.5, fontWeight: 700, color: "#2A251E" }}>El Tejaban by Miguel&apos;s</p>
-            <p style={{ fontSize: 5, color: "#4A4A4A" }}>Cocina Tex-Mex &middot; Merida</p>
+            <p style={{ fontSize: 5, color: "#4A4A4A" }}>Cocina Tex-Mex &middot; M&eacute;rida</p>
           </div>
           {/* Grid photos */}
           <div style={{
@@ -280,68 +280,72 @@ function PhoneMockup() {
 
 export default function MockupSection() {
   return (
-    <section style={{ paddingTop: 64, paddingBottom: 64 }}>
+    <section className="r-section" style={{ paddingTop: 64, paddingBottom: 64 }}>
       <ScrollReveal>
         <h2 style={{ fontWeight: 800, fontSize: 28, color: "#2A251E", marginBottom: 8 }}>
-          Asi se ve en contexto
+          As&iacute; se ve en contexto
         </h2>
         <p style={{ fontSize: 14, color: "#4A4A4A", marginBottom: 32 }}>
           El logo recomendado (Tejas + Barro) aplicado en diferentes materiales.
         </p>
       </ScrollReveal>
 
-      <div className="r-1col" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 24 }}>
-        <ScrollReveal delay={0}>
-          <div className="card-hover" style={{
+      <div className="r-mockups" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 24 }}>
+        <ScrollReveal delay={0} className="r-fill">
+          <div className="card-hover mockup-card" style={{
             background: "#FBFAF7",
             border: "1px solid #D9D3C7",
             padding: "32px 16px",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            minHeight: 260,
+            minHeight: 312,
+            height: "100%",
           }}>
             <MugMockup />
           </div>
         </ScrollReveal>
 
-        <ScrollReveal delay={0.1}>
-          <div className="card-hover" style={{
+        <ScrollReveal delay={0.1} className="r-fill">
+          <div className="card-hover mockup-card" style={{
             background: "#FBFAF7",
             border: "1px solid #D9D3C7",
             padding: "32px 16px",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            minHeight: 260,
+            minHeight: 312,
+            height: "100%",
           }}>
             <FachadaMockup />
           </div>
         </ScrollReveal>
 
-        <ScrollReveal delay={0.2}>
-          <div className="card-hover" style={{
+        <ScrollReveal delay={0.2} className="r-fill">
+          <div className="card-hover mockup-card" style={{
             background: "#FBFAF7",
             border: "1px solid #D9D3C7",
             padding: "32px 16px",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            minHeight: 260,
+            minHeight: 312,
+            height: "100%",
           }}>
             <MenuMockup />
           </div>
         </ScrollReveal>
 
-        <ScrollReveal delay={0.3}>
-          <div className="card-hover" style={{
+        <ScrollReveal delay={0.3} className="r-fill">
+          <div className="card-hover mockup-card" style={{
             background: "#FBFAF7",
             border: "1px solid #D9D3C7",
             padding: "32px 16px",
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            minHeight: 260,
+            minHeight: 312,
+            height: "100%",
           }}>
             <PhoneMockup />
           </div>

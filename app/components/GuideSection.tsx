@@ -11,7 +11,7 @@ const steps = [
   },
   {
     number: "2",
-    title: "Elijan una direccion",
+    title: "Elijan una dirección",
     description:
       "Barro, Talavera, Noche y Oro, o Toldo. Cada una cambia colores, voz y materiales.",
   },
@@ -41,14 +41,24 @@ const recColors: Record<
   },
 };
 
-const allLogos = [
-  ...brandData.logos.new.map((l) => ({ ...l, category: "nuevo" })),
-  ...brandData.logos.adjustments.map((l) => ({ ...l, category: "ajuste" })),
-];
-
 export default function GuideSection() {
   return (
     <section id="guia" className="r-section" style={{ paddingTop: 56, paddingBottom: 64 }}>
+      {/* Eyebrow */}
+      <p
+        className="animate-title"
+        style={{
+          fontSize: 11,
+          fontWeight: 800,
+          letterSpacing: "0.2em",
+          textTransform: "uppercase",
+          color: "#C4502E",
+          marginBottom: 12,
+        }}
+      >
+        El Tejaban by Miguel&apos;s &middot; Propuestas de marca
+      </p>
+
       {/* Title */}
       <h1
         className="r-title animate-title"
@@ -61,7 +71,7 @@ export default function GuideSection() {
           lineHeight: 1.1,
         }}
       >
-        Guia para elegir
+        Gu&iacute;a para elegir
       </h1>
 
       {/* 3 steps in a row */}
@@ -152,6 +162,8 @@ export default function GuideSection() {
                 background: "#FBFAF7",
                 border: "1px solid #D9D3C7",
                 padding: 24,
+                display: "flex",
+                flexDirection: "column",
               }}
             >
               {/* Label */}
@@ -175,6 +187,7 @@ export default function GuideSection() {
                   color: "#2A251E",
                   marginBottom: 16,
                   lineHeight: 1.2,
+                  flex: 1,
                 }}
               >
                 {rec.subtitle}
@@ -187,12 +200,12 @@ export default function GuideSection() {
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  padding: "32px 0",
+                  height: 190,
                   marginBottom: 10,
                   color: logoColor,
                 }}
               >
-                <LogoVisual logoId={rec.logo} size={80} />
+                <LogoVisual logoId={rec.logo} size={112} />
               </div>
 
               {/* 4-color palette strip */}
@@ -212,7 +225,7 @@ export default function GuideSection() {
               </div>
 
               {/* Description */}
-              <p style={{ fontSize: 13, color: "#4A4A4A", lineHeight: 1.5 }}>
+              <p style={{ fontSize: 13, color: "#4A4A4A", lineHeight: 1.5, minHeight: 40 }}>
                 {rec.description}
               </p>
               <p
@@ -224,7 +237,7 @@ export default function GuideSection() {
                   fontFamily: "var(--font-jetbrains), monospace",
                 }}
               >
-                {rec.logo.toUpperCase()} + {rec.direction}
+                {rec.logo.toUpperCase()} + {brandData.directions.find((d) => d.id === rec.direction)?.name ?? rec.direction}
               </p>
             </div>
           );
@@ -257,38 +270,42 @@ export default function GuideSection() {
         Logos nuevos
       </p>
       <div
-        className="r-2col"
+        className="r-thumbs"
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(5, 1fr)",
+          gridTemplateColumns: "repeat(6, 1fr)",
           gap: 12,
           marginBottom: 24,
         }}
       >
         {brandData.logos.new.map((logo) => (
-          <div
+          <a
             key={logo.id}
+            href={`#logo-${logo.id}`}
             className="thumb-hover"
+            aria-label={`Ver detalle del logo ${logo.id.toUpperCase()} ${logo.name}`}
             style={{
               background: "#F3F1EA",
               border: "1px solid #D9D3C7",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              padding: "20px 8px 12px",
+              padding: "18px 8px 12px",
               color: "#2A251E",
+              textDecoration: "none",
             }}
           >
-            <div style={{ height: 56, display: "flex", alignItems: "center" }}>
-              <LogoVisual logoId={logo.id} size={48} />
+            <div style={{ height: 76, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <LogoVisual logoId={logo.id} size={62} />
             </div>
             <p
               style={{
-                fontSize: 10,
+                fontSize: 11,
                 fontWeight: 700,
                 color: "#2A251E",
-                marginTop: 8,
+                marginTop: 12,
                 textAlign: "center",
+                lineHeight: 1.6,
               }}
             >
               <span
@@ -298,14 +315,15 @@ export default function GuideSection() {
                   padding: "2px 6px",
                   fontSize: 9,
                   fontWeight: 700,
-                  marginRight: 4,
+                  marginRight: 6,
+                  whiteSpace: "nowrap",
                 }}
               >
                 {logo.id.toUpperCase()}
               </span>
               {logo.name}
             </p>
-          </div>
+          </a>
         ))}
       </div>
 
@@ -323,38 +341,42 @@ export default function GuideSection() {
         Ajustes del logo actual
       </p>
       <div
-        className="r-2col"
+        className="r-thumbs"
         style={{
           display: "grid",
-          gridTemplateColumns: "repeat(3, 1fr)",
+          gridTemplateColumns: "repeat(6, 1fr)",
           gap: 12,
           marginBottom: 48,
         }}
       >
         {brandData.logos.adjustments.map((logo) => (
-          <div
+          <a
             key={logo.id}
+            href={`#logo-${logo.id}`}
             className="thumb-hover"
+            aria-label={`Ver detalle del logo ${logo.id.toUpperCase()} ${logo.name}`}
             style={{
               background: "#F3F1EA",
               border: "1px solid #D9D3C7",
               display: "flex",
               flexDirection: "column",
               alignItems: "center",
-              padding: "20px 8px 12px",
+              padding: "18px 8px 12px",
               color: "#2A251E",
+              textDecoration: "none",
             }}
           >
-            <div style={{ height: 56, display: "flex", alignItems: "center" }}>
-              <LogoVisual logoId={logo.id} size={48} />
+            <div style={{ height: 76, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <LogoVisual logoId={logo.id} size={62} />
             </div>
             <p
               style={{
-                fontSize: 10,
+                fontSize: 11,
                 fontWeight: 700,
                 color: "#2A251E",
-                marginTop: 8,
+                marginTop: 12,
                 textAlign: "center",
+                lineHeight: 1.6,
               }}
             >
               <span
@@ -364,14 +386,15 @@ export default function GuideSection() {
                   padding: "2px 6px",
                   fontSize: 9,
                   fontWeight: 700,
-                  marginRight: 4,
+                  marginRight: 6,
+                  whiteSpace: "nowrap",
                 }}
               >
                 {logo.id.toUpperCase()}
               </span>
               {logo.name}
             </p>
-          </div>
+          </a>
         ))}
       </div>
 
@@ -396,7 +419,7 @@ export default function GuideSection() {
               marginBottom: 4,
             }}
           >
-            Que es definitivo
+            Qu&eacute; es definitivo
           </p>
           <p style={{ fontSize: 13, color: "#4A4A4A", lineHeight: 1.5 }}>
             Los 17 conceptos de logo y las 4 direcciones de marca están definidos.
@@ -413,7 +436,7 @@ export default function GuideSection() {
               marginBottom: 4,
             }}
           >
-            Que es aproximado
+            Qu&eacute; es aproximado
           </p>
           <p style={{ fontSize: 13, color: "#4A4A4A", lineHeight: 1.5 }}>
             Los dibujos son bocetos funcionales: el logo final se pule en vectores una vez elegido.
@@ -430,10 +453,10 @@ export default function GuideSection() {
               marginBottom: 4,
             }}
           >
-            Que falta
+            Qu&eacute; falta
           </p>
           <p style={{ fontSize: 13, color: "#4A4A4A", lineHeight: 1.5 }}>
-            Fotos reales, aplicaciones mockup y manual final se hacen despues de la eleccion.
+            Fotos reales, aplicaciones mockup y manual final se hacen despu&eacute;s de la elecci&oacute;n.
           </p>
         </div>
       </div>
