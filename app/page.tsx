@@ -53,8 +53,8 @@ export default function Home() {
       <ScrollReveal>
         <div
           style={{
-            marginTop: 64,
-            padding: "40px 32px",
+            marginTop: 24,
+            padding: "40px 24px",
             background: "#FBFAF7",
             border: "1px solid #D9D3C7",
             textAlign: "center",
@@ -94,13 +94,13 @@ export default function Home() {
             letterSpacing: "0.15em",
             fontWeight: 800,
             textTransform: "uppercase",
-            color: "rgba(196,80,46,0.4)",
+            color: "rgba(196,80,46,0.7)",
           }}
         >
           El Tejaban by Miguel&apos;s — Propuestas de Marca
         </p>
-        <p style={{ fontSize: 11, color: "rgba(196,80,46,0.3)" }}>
-          Merida, Zona Norte — Apertura marzo 2027
+        <p style={{ fontSize: 11, color: "rgba(126,47,24,0.6)" }}>
+          M&eacute;rida, Zona Norte — Apertura marzo 2027
         </p>
       </footer>
     </main>

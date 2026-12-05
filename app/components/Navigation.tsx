@@ -1,10 +1,10 @@
 "use client";
 
 const links = [
-  { id: "guia", label: "Guia" },
+  { id: "guia", label: "Guía" },
   { id: "combinaciones", label: "Combinaciones" },
   { id: "logos", label: "Logos" },
-  { id: "diagnostico", label: "Diagnostico" },
+  { id: "diagnostico", label: "Diagnóstico" },
   { id: "direcciones", label: "Direcciones" },
 ];
 
@@ -17,6 +17,7 @@ export default function Navigation() {
         gap: 24,
         paddingTop: 24,
         paddingBottom: 8,
+        whiteSpace: "nowrap",
       }}
     >
       {links.map((l) => (

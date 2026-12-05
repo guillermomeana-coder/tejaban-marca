@@ -44,6 +44,28 @@ body {
   background: var(--canvas);
   color: var(--text);
   font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+/* Helpers */
+.r-only-mobile { display: none; }
+.r-fill { height: 100%; }
+.r-dir-slides > div { scroll-snap-align: start; }
+.logo-card { scroll-margin-top: 20px; }
+.logo-card:target { border-color: var(--barro) !important; box-shadow: 0 0 0 1px var(--barro); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--barro); outline-offset: 2px; }
+
+/* Mockup cards: label pinned on top, artwork centered below */
+.mockup-card { align-items: stretch !important; }
+.mockup-card > div { width: 100%; }
+.mockup-card > div > p + * { margin-top: auto; }
+.mockup-card > div > :last-child { margin-bottom: auto; }
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .r-thumbs { grid-template-columns: repeat(4, 1fr) !important; }
+  .r-mockups { grid-template-columns: repeat(2, 1fr) !important; }
 }
 
 html {
@@ -84,20 +106,37 @@ html {
   .r-1col { grid-template-columns: 1fr !important; }
   .r-2col { grid-template-columns: repeat(2, 1fr) !important; }
   .r-logo-preview { grid-template-columns: 1fr !important; }
-  .r-matrix { min-width: 600px !important; grid-template-columns: 120px repeat(4, 1fr) !important; }
-  .r-nav { gap: 12px !important; flex-wrap: wrap !important; }
-  .r-nav a { font-size: 10px !important; letter-spacing: 0.08em !important; }
+  .r-matrix { min-width: 660px !important; grid-template-columns: 124px repeat(4, 1fr) !important; }
+  .matrix-name p:first-child { font-size: 12px !important; }
+  .matrix-name { position: sticky; left: 0; z-index: 12; box-shadow: 1px 0 0 #D9D3C7; padding-left: 10px !important; padding-right: 8px !important; }
+  .r-only-mobile { display: block; }
+  .r-thumbs { grid-template-columns: repeat(3, 1fr) !important; gap: 8px !important; }
+  .r-pad { padding: 32px 20px !important; }
+  .r-direction { padding-top: 40px !important; padding-bottom: 40px !important; }
+  .r-portada-name { font-size: 26px !important; }
+  .r-deck-bar { padding-left: 12px !important; gap: 8px !important; }
+  .section-divider { margin: 0 !important; }
+  .r-nav { gap: 16px !important; overflow-x: auto; scrollbar-width: none; margin: 0 -14px; padding-left: 14px; padding-right: 14px; }
+  .r-nav::-webkit-scrollbar { display: none; }
+  .r-nav a { font-size: 10px !important; letter-spacing: 0.1em !important; }
   .r-rec-title { font-size: 16px !important; }
   .r-step { gap: 10px !important; }
   .r-section { padding-top: 40px !important; padding-bottom: 40px !important; }
   .r-logo-header { flex-wrap: wrap !important; gap: 6px !important; }
   .r-logo-header .r-concept { margin-left: 0 !important; font-size: 11px !important; }
-  .r-size-bar { flex-wrap: wrap !important; gap: 12px !important; }
-  .r-size-text { display: none !important; }
-  .r-dir-slides > div { min-width: calc(100vw - 28px) !important; width: calc(100vw - 28px) !important; padding: 24px 16px !important; min-height: auto !important; }
+  .r-size-bar { flex-wrap: wrap !important; gap: 12px 20px !important; }
+  .r-size-text { flex-basis: 100% !important; }
+  .r-dir-slides > div { min-width: calc(100vw - 30px) !important; width: calc(100vw - 30px) !important; padding: 28px 18px !important; min-height: 320px !important; }
   .r-dir-grid { grid-template-columns: 1fr !important; }
   .r-dir-grid-2 { grid-template-columns: repeat(2, 1fr) !important; }
   .r-footer { flex-direction: column !important; align-items: flex-start !important; }
+}
+
+@media (max-width: 560px) {
+  .r-mockups { grid-template-columns: 1fr !important; }
+}
+@media (max-width: 420px) {
+  .r-thumbs { grid-template-columns: repeat(2, 1fr) !important; }
 }
 
 /* ── Animations ── */
@@ -130,11 +169,11 @@ html {
 }
 
 /* Logo preview hover */
-.logo-preview-hover {
+.logo-preview-hover > * {
   transition: transform 0.4s ease;
 }
-.logo-preview-hover:hover {
-  transform: scale(1.08);
+.logo-preview-hover:hover > * {
+  transform: scale(1.05);
 }
 
 /* Recommendation card glow */
@@ -161,7 +200,7 @@ html {
 /* Thumbnail hover */
 .thumb-hover {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  cursor: default;
+  cursor: pointer;
 }
 .thumb-hover:hover {
   transform: scale(1.05);
@@ -187,7 +226,7 @@ html {
 .section-divider {
   height: 2px;
   background: linear-gradient(90deg, transparent, #C4502E, transparent);
-  margin: 48px 0;
+  margin: 8px 0;
   animation: dividerGrow 1s ease both;
   transform-origin: center;
 }
@@ -234,3 +273,13 @@ html {
 .mockup-float:nth-child(2) { animation-delay: 1s; }
 .mockup-float:nth-child(3) { animation-delay: 2s; }
 .mockup-float:nth-child(4) { animation-delay: 3s; }
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

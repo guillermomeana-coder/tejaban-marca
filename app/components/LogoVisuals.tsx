@@ -1,14 +1,45 @@
 /**
- * Inline SVG illustrations for each logo concept.
- * 5a-5f use the original icon SVG (via CSS mask for the icon part).
- * 6a-6f are geometric inline SVGs.
+ * Inline illustrations for each logo concept.
+ * 5a-5l use the original icon SVGs (via CSS mask).
+ * 6a-6g are geometric marks built with CSS / inline SVG.
+ *
+ * Every logo is drawn in its own unit `u = size * FIT[logoId]`, so that all
+ * 17 logos occupy a comparable footprint (about 1.5 x 1.0 times `size`)
+ * wherever they are shown: cards, thumbnails, matrix cells and mockups.
  */
+import type { CSSProperties, ReactNode } from "react";
 
 interface LogoVisualProps {
   logoId: string;
   className?: string;
   size?: number;
+  /** Only the symbol, without the name (used for avatars / tiny sizes). */
+  markOnly?: boolean;
 }
+
+const SANS = "var(--font-montserrat), sans-serif";
+const SERIF = "var(--font-dm-serif), serif";
+
+/** Per-logo scale so every concept fills the same visual box. */
+const FIT: Record<string, number> = {
+  "5a": 1.3,
+  "5b": 1.15,
+  "5d": 1.2,
+  "5e": 1.0,
+  "5f": 1.25,
+  "5j": 1.4,
+  "5k": 1.3,
+  "5l": 1.35,
+  "5g": 1.35,
+  "5h": 1.15,
+  "5i": 1.05,
+  "6a": 1.25,
+  "6b": 1.4,
+  "6c": 1.25,
+  "6d": 1.3,
+  "6g": 1.2,
+  "6f": 1.3,
+};
 
 function IconMask({ width, height, color, svg = "/svgs/tj-icono.svg" }: { width: number; height: number; color: string; svg?: string }) {
   return (
@@ -25,279 +56,344 @@ function IconMask({ width, height, color, svg = "/svgs/tj-icono.svg" }: { width:
   );
 }
 
-export default function LogoVisual({ logoId, size = 80 }: LogoVisualProps) {
+/**
+ * One line of logo lettering. Never wraps, has a tight line box, and cancels
+ * the trailing letter-spacing so tracked text stays optically centered.
+ */
+function T({
+  children,
+  s,
+  w = 700,
+  ls = 0,
+  o,
+  serif,
+  italic,
+  style,
+}: {
+  children: ReactNode;
+  s: number;
+  w?: number;
+  ls?: number;
+  o?: number;
+  serif?: boolean;
+  italic?: boolean;
+  style?: CSSProperties;
+}) {
+  return (
+    <span
+      style={{
+        display: "block",
+        fontFamily: serif ? SERIF : SANS,
+        fontWeight: serif ? 400 : w,
+        fontStyle: italic ? "italic" : "normal",
+        fontSize: s,
+        lineHeight: 1,
+        letterSpacing: ls ? `${ls}em` : undefined,
+        marginRight: ls ? `-${ls}em` : undefined,
+        whiteSpace: "nowrap",
+        opacity: o,
+        ...style,
+      }}
+    >
+      {children}
+    </span>
+  );
+}
+
+/** Thin horizontal rule that scales with the logo. */
+function Rule({ w, u, o = 0.35 }: { w: number; u: number; o?: number }) {
+  return <div style={{ width: w, height: Math.max(1, u * 0.008), background: "currentColor", opacity: o, flexShrink: 0 }} />;
+}
+
+const col = (gap: number, align: CSSProperties["alignItems"] = "center"): CSSProperties => ({
+  display: "flex",
+  flexDirection: "column",
+  alignItems: align,
+  gap,
+});
+const row = (gap: number): CSSProperties => ({ display: "flex", alignItems: "center", gap });
+
+export default function LogoVisual({ logoId, size = 80, markOnly = false }: LogoVisualProps) {
   const color = "currentColor";
+  const u = size * (FIT[logoId] ?? 1);
 
   switch (logoId) {
-    // --- ADJUSTMENTS (5a-5f) ---
+    // --- ADJUSTMENTS (5a-5l) ---
     case "5a": // Reequilibrado - icon left + name right in one line
       return (
-        <div style={{ display: "flex", alignItems: "center", gap: size * 0.1 }}>
-          <IconMask width={size * 0.25} height={size * 0.38} color={color} />
-          <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-            <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 800, fontSize: size * 0.1, letterSpacing: "0.08em" }}>EL TEJABAN</span>
-            <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 400, fontSize: size * 0.06, letterSpacing: "0.12em", opacity: 0.6 }}>by Miguel&apos;s</span>
+        <div style={row(u * 0.09)}>
+          <IconMask width={u * 0.26} height={u * 0.39} color={color} />
+          <div style={col(u * 0.05, "flex-start")}>
+            <T s={u * 0.105} w={800} ls={0.08}>EL TEJABAN</T>
+            <T s={u * 0.06} w={500} ls={0.12} o={0.65}>by Miguel&apos;s</T>
           </div>
         </div>
       );
 
-    case "5b": // Eje central - icon centered above name
+    case "5b": // Eje central - icon centered above name, by Miguel's between two rules
       return (
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: size * 0.06 }}>
-          <IconMask width={size * 0.3} height={size * 0.45} color={color} />
-          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 800, fontSize: size * 0.09, letterSpacing: "0.15em", textAlign: "center" }}>EL TEJABAN</span>
-          <div style={{ width: size * 0.6, height: 1, background: color, opacity: 0.3 }} />
-          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 400, fontSize: size * 0.055, letterSpacing: "0.2em", opacity: 0.6, textAlign: "center" }}>by Miguel&apos;s</span>
-          <div style={{ width: size * 0.6, height: 1, background: color, opacity: 0.3 }} />
+        <div style={col(u * 0.05)}>
+          <IconMask width={u * 0.3} height={u * 0.45} color={color} />
+          <T s={u * 0.095} w={800} ls={0.15} style={{ marginTop: u * 0.015 }}>EL TEJABAN</T>
+          <Rule w={u * 0.5} u={u} />
+          <T s={u * 0.055} w={500} ls={0.2} o={0.7}>by Miguel&apos;s</T>
+          <Rule w={u * 0.5} u={u} />
         </div>
       );
 
-    case "5d": // El charro - circular seal
+    case "5d": { // El charro - circular seal, name apart in heavy weight
+      const d = u * 0.62;
       return (
-        <div style={{ width: size, height: size, position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
-          <svg viewBox="0 0 80 80" width={size} height={size} fill="none" stroke={color}>
-            <circle cx="40" cy="40" r="36" strokeWidth="1.5" />
-            <circle cx="40" cy="40" r="33" strokeWidth="0.5" opacity="0.4" />
-          </svg>
-          <div style={{ position: "absolute", top: "15%", left: "25%", width: "50%", height: "55%" }}>
-            <IconMask width={size * 0.5} height={size * 0.55} color={color} svg="/svgs/tj-charro.svg" />
+        <div style={col(u * 0.08)}>
+          <div style={{ width: d, height: d, position: "relative", flexShrink: 0 }}>
+            <svg viewBox="0 0 80 80" width={d} height={d} fill="none" stroke={color} style={{ display: "block" }}>
+              <circle cx="40" cy="40" r="38.5" strokeWidth="2" />
+              <circle cx="40" cy="40" r="34.5" strokeWidth="0.75" opacity="0.45" />
+            </svg>
+            <div style={{ position: "absolute", inset: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <IconMask width={d * 0.4} height={d * 0.6} color={color} svg="/svgs/tj-charro.svg" />
+            </div>
           </div>
+          {!markOnly && <T s={u * 0.1} w={800} ls={0.14}>EL TEJABAN</T>}
         </div>
       );
+    }
 
-    case "5e": { // Emblema - arch plaque, generous proportions
-      const archW = size * 1.6;
-      const bw = Math.max(1.5, size * 0.022);
+    case "5e": { // Emblema - arch plaque
+      const archW = u * 0.96;
+      const bw = Math.max(1.5, u * 0.016);
       return (
-        <div style={{
-          width: archW,
-          border: `${bw}px solid ${color}`,
-          borderRadius: `${archW / 2}px ${archW / 2}px 0 0`,
-          padding: `${archW * 0.35}px ${size * 0.12}px ${size * 0.1}px`,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: size * 0.04,
-          boxSizing: "border-box" as const,
-        }}>
-          <IconMask width={size * 0.18} height={size * 0.27} color={color} />
-          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 700, fontSize: size * 0.065, letterSpacing: "0.1em", textAlign: "center" }}>EL TEJABAN</span>
-          <div style={{ width: size * 0.2, height: 1, background: color, opacity: 0.4 }} />
-          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 600, fontSize: size * 0.03, letterSpacing: "0.15em", textAlign: "center" }}>BY MIGUEL&apos;S</span>
+        <div
+          style={{
+            width: archW,
+            border: `${bw}px solid ${color}`,
+            borderRadius: `${archW / 2}px ${archW / 2}px 0 0`,
+            padding: `${u * 0.17}px 0 ${u * 0.12}px`,
+            boxSizing: "border-box",
+            ...col(u * 0.045),
+          }}
+        >
+          <IconMask width={u * 0.27} height={u * 0.405} color={color} />
+          <T s={u * 0.085} w={800} ls={0.1} style={{ marginTop: u * 0.01 }}>EL TEJABAN</T>
+          <Rule w={u * 0.22} u={u} o={0.4} />
+          <T s={u * 0.045} w={600} ls={0.2} o={0.75}>BY MIGUEL&apos;S</T>
         </div>
       );
     }
 
     case "5f": // Miguel's al frente - icon + Miguel's big in DM Serif
       return (
-        <div style={{ display: "flex", alignItems: "center", gap: size * 0.1 }}>
-          <IconMask width={size * 0.22} height={size * 0.33} color={color} />
-          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
-            <span style={{ fontFamily: "var(--font-dm-serif), serif", fontStyle: "italic", fontSize: size * 0.2, lineHeight: "1" }}>Miguel&apos;s</span>
-            <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-              <div style={{ width: size * 0.06, height: 1, background: color, opacity: 0.5, flexShrink: 0 }} />
-              <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 700, fontSize: size * 0.05, letterSpacing: "0.26em", whiteSpace: "nowrap" }}>EL TEJABAN</span>
+        <div style={row(u * 0.09)}>
+          <IconMask width={u * 0.24} height={u * 0.36} color={color} />
+          <div style={col(u * 0.045, "flex-start")}>
+            <T s={u * 0.21} serif italic>Miguel&apos;s</T>
+            <div style={row(u * 0.04)}>
+              <Rule w={u * 0.07} u={u} o={0.5} />
+              <T s={u * 0.058} w={700} ls={0.24}>EL TEJABAN</T>
             </div>
-            <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 600, fontSize: size * 0.03, letterSpacing: "0.3em", opacity: 0.6, whiteSpace: "nowrap" }}>COCINA Y TEQUILERÍA</span>
+            <T s={u * 0.04} w={600} ls={0.22} o={0.65}>COCINA Y TEQUILERÍA</T>
           </div>
         </div>
       );
 
-    case "5j": // Techo + nombre - solo el techo simplificado + nombre limpio
+    case "5j": // Techo + nombre - only the roof + clean name
       return (
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: size * 0.06 }}>
-          <IconMask width={size * 0.3} height={size * 0.18} color={color} svg="/svgs/tj-techo.svg" />
-          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 800, fontSize: size * 0.11, letterSpacing: "0.12em", textAlign: "center" }}>EL TEJABAN</span>
-          <div style={{ width: size * 0.4, height: 1, background: color, opacity: 0.25 }} />
-          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 500, fontSize: size * 0.045, letterSpacing: "0.2em", opacity: 0.5, textAlign: "center" }}>BY MIGUEL&apos;S</span>
+        <div style={col(u * 0.055)}>
+          <IconMask width={u * 0.32} height={u * 0.2} color={color} svg="/svgs/tj-techo.svg" />
+          <T s={u * 0.115} w={800} ls={0.12}>EL TEJABAN</T>
+          <Rule w={u * 0.36} u={u} o={0.3} />
+          <T s={u * 0.05} w={600} ls={0.22} o={0.65}>BY MIGUEL&apos;S</T>
         </div>
       );
 
-    case "5k": // Charro solo - solo el charro + nombre horizontal
+    case "5k": // Charro solo - only the charro + horizontal name
       return (
-        <div style={{ display: "flex", alignItems: "center", gap: size * 0.1 }}>
-          <IconMask width={size * 0.2} height={size * 0.3} color={color} svg="/svgs/tj-charro.svg" />
-          <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-            <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 800, fontSize: size * 0.1, letterSpacing: "0.1em" }}>EL TEJABAN</span>
-            <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 400, fontSize: size * 0.05, letterSpacing: "0.15em", opacity: 0.5 }}>by Miguel&apos;s</span>
+        <div style={row(u * 0.09)}>
+          <IconMask width={u * 0.24} height={u * 0.36} color={color} svg="/svgs/tj-charro.svg" />
+          <div style={col(u * 0.05, "flex-start")}>
+            <T s={u * 0.105} w={800} ls={0.1}>EL TEJABAN</T>
+            <T s={u * 0.058} w={500} ls={0.14} o={0.65}>by Miguel&apos;s</T>
           </div>
         </div>
       );
 
-    case "5l": // Limpio - icono completo sin adornos, lo más simple posible
+    case "5l": // Limpio - full icon, no ornaments
       return (
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: size * 0.04 }}>
-          <IconMask width={size * 0.22} height={size * 0.33} color={color} />
-          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 800, fontSize: size * 0.1, letterSpacing: "0.14em", textAlign: "center" }}>EL TEJABAN</span>
-          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 400, fontSize: size * 0.045, letterSpacing: "0.18em", opacity: 0.45, textAlign: "center" }}>by Miguel&apos;s</span>
+        <div style={col(u * 0.055)}>
+          <IconMask width={u * 0.26} height={u * 0.39} color={color} />
+          <T s={u * 0.105} w={800} ls={0.14}>EL TEJABAN</T>
+          <T s={u * 0.056} w={500} ls={0.16} o={0.6}>by Miguel&apos;s</T>
         </div>
       );
 
     case "5g": // Mínimo - tiny icon accent above clean modern type
       return (
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: size * 0.04 }}>
-          <IconMask width={size * 0.12} height={size * 0.18} color={color} />
-          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 800, fontSize: size * 0.12, letterSpacing: "0.18em", textAlign: "center" }}>EL TEJABAN</span>
-          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 500, fontSize: size * 0.045, letterSpacing: "0.22em", opacity: 0.5, textAlign: "center" }}>BY MIGUEL&apos;S</span>
+        <div style={col(u * 0.055)}>
+          <IconMask width={u * 0.12} height={u * 0.18} color={color} />
+          <T s={u * 0.125} w={800} ls={0.18}>EL TEJABAN</T>
+          <T s={u * 0.05} w={600} ls={0.24} o={0.6}>BY MIGUEL&apos;S</T>
         </div>
       );
 
     case "5h": { // Tarjeta - clean rectangular badge with icon and name
-      const bw = Math.max(1.5, size * 0.018);
+      const bw = Math.max(1.5, u * 0.016);
       return (
-        <div style={{
-          border: `${bw}px solid ${color}`,
-          padding: `${size * 0.1}px ${size * 0.14}px`,
-          display: "flex",
-          alignItems: "center",
-          gap: size * 0.08,
-          boxSizing: "border-box" as const,
-        }}>
-          <IconMask width={size * 0.15} height={size * 0.22} color={color} />
-          <div style={{ width: 1, height: size * 0.2, background: color, opacity: 0.3, flexShrink: 0 }} />
-          <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-            <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 800, fontSize: size * 0.08, letterSpacing: "0.12em", whiteSpace: "nowrap" }}>EL TEJABAN</span>
-            <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 500, fontSize: size * 0.04, letterSpacing: "0.18em", opacity: 0.5, whiteSpace: "nowrap" }}>BY MIGUEL&apos;S</span>
+        <div
+          style={{
+            border: `${bw}px solid ${color}`,
+            padding: `${u * 0.1}px ${u * 0.13}px`,
+            boxSizing: "border-box",
+            ...row(u * 0.08),
+          }}
+        >
+          <IconMask width={u * 0.16} height={u * 0.24} color={color} />
+          <div style={{ width: Math.max(1, u * 0.008), height: u * 0.22, background: color, opacity: 0.35, flexShrink: 0 }} />
+          <div style={col(u * 0.04, "flex-start")}>
+            <T s={u * 0.085} w={800} ls={0.12}>EL TEJABAN</T>
+            <T s={u * 0.045} w={600} ls={0.2} o={0.65}>BY MIGUEL&apos;S</T>
           </div>
         </div>
       );
     }
 
     case "5i": { // Premium - double-frame tequila label style
-      const fw = size * 1.2;
-      const bw = Math.max(1, size * 0.015);
+      const bw = Math.max(1, u * 0.014);
       return (
-        <div style={{
-          width: fw,
-          padding: `${size * 0.12}px ${size * 0.1}px`,
-          border: `${bw}px solid ${color}`,
-          display: "flex",
-          flexDirection: "column",
-          alignItems: "center",
-          gap: size * 0.035,
-          boxSizing: "border-box" as const,
-          position: "relative" as const,
-        }}>
-          <div style={{
-            position: "absolute",
-            inset: `${size * 0.04}px`,
-            border: `${Math.max(0.5, bw * 0.5)}px solid ${color}`,
-            opacity: 0.3,
-            pointerEvents: "none" as const,
-          }} />
-          <IconMask width={size * 0.15} height={size * 0.22} color={color} />
-          <span style={{ fontFamily: "var(--font-dm-serif), serif", fontSize: size * 0.09, letterSpacing: "0.04em", textAlign: "center" }}>El Tejaban</span>
-          <div style={{ width: size * 0.3, height: 1, background: color, opacity: 0.3 }} />
-          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 600, fontSize: size * 0.03, letterSpacing: "0.2em", opacity: 0.6, textAlign: "center" }}>COCINA Y TEQUILERÍA</span>
-          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 500, fontSize: size * 0.028, letterSpacing: "0.15em", opacity: 0.4, textAlign: "center" }}>BY MIGUEL&apos;S</span>
+        <div
+          style={{
+            padding: `${u * 0.13}px ${u * 0.15}px`,
+            border: `${bw}px solid ${color}`,
+            boxSizing: "border-box",
+            position: "relative",
+            ...col(u * 0.045),
+          }}
+        >
+          <div
+            style={{
+              position: "absolute",
+              inset: u * 0.035,
+              border: `${Math.max(1, bw * 0.5)}px solid ${color}`,
+              opacity: 0.35,
+              pointerEvents: "none",
+            }}
+          />
+          <IconMask width={u * 0.16} height={u * 0.24} color={color} />
+          <T s={u * 0.125} serif ls={0.03}>El Tejaban</T>
+          <Rule w={u * 0.3} u={u} />
+          <T s={u * 0.042} w={600} ls={0.2} o={0.75}>COCINA Y TEQUILERÍA</T>
+          <T s={u * 0.038} w={500} ls={0.2} o={0.55}>BY MIGUEL&apos;S</T>
         </div>
       );
     }
 
-    // --- NEW CONCEPTS (6a-6f) ---
+    // --- NEW CONCEPTS (6a-6g) ---
     case "6a": { // Tejas - 6 semicircle tiles in pyramid (1-2-3)
-      const tw = size * 0.24;
+      const tw = u * 0.24;
       const th = tw / 2;
-      const g = Math.max(2, size * 0.025);
-      const tile = { width: tw, height: th, background: color, borderRadius: `${tw}px ${tw}px 0 0`, flexShrink: 0 as const };
+      const g = Math.max(1.5, u * 0.025);
+      const tile: CSSProperties = { width: tw, height: th, background: color, borderRadius: `${tw}px ${tw}px 0 0`, flexShrink: 0 };
+      const mark = (
+        <div style={col(g)}>
+          <div style={{ display: "flex", gap: g }}><div style={tile} /></div>
+          <div style={{ display: "flex", gap: g }}><div style={tile} /><div style={tile} /></div>
+          <div style={{ display: "flex", gap: g }}><div style={tile} /><div style={tile} /><div style={tile} /></div>
+        </div>
+      );
+      if (markOnly) return mark;
       return (
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: size * 0.08 }}>
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: g }}>
-            <div style={{ display: "flex", gap: g }}><div style={tile} /></div>
-            <div style={{ display: "flex", gap: g }}><div style={tile} /><div style={tile} /></div>
-            <div style={{ display: "flex", gap: g }}><div style={tile} /><div style={tile} /><div style={tile} /></div>
-          </div>
-          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 700, fontSize: size * 0.12, letterSpacing: "0.14em" }}>EL TEJABAN</span>
-          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontStyle: "italic", fontWeight: 500, fontSize: size * 0.065 }}>by Miguel&apos;s</span>
+        <div style={col(u * 0.06)}>
+          {mark}
+          <T s={u * 0.12} w={700} ls={0.14} style={{ marginTop: u * 0.02 }}>EL TEJABAN</T>
+          <T s={u * 0.065} w={500} italic>by Miguel&apos;s</T>
         </div>
       );
     }
 
     case "6b": // Moderno - simplified roof mark + clean typography
       return (
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: size * 0.06 }}>
-          <IconMask width={size * 0.2} height={size * 0.12} color={color} svg="/svgs/tj-techo.svg" />
-          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 800, fontSize: size * 0.14, letterSpacing: "0.2em", textAlign: "center" }}>TEJABAN</span>
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <div style={{ width: size * 0.08, height: 1, background: color, opacity: 0.3 }} />
-            <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 500, fontSize: size * 0.05, letterSpacing: "0.2em", opacity: 0.6 }}>BY MIGUEL&apos;S</span>
-            <div style={{ width: size * 0.08, height: 1, background: color, opacity: 0.3 }} />
+        <div style={col(u * 0.06)}>
+          <IconMask width={u * 0.26} height={u * 0.163} color={color} svg="/svgs/tj-techo.svg" />
+          <T s={u * 0.14} w={800} ls={0.2}>TEJABAN</T>
+          <div style={row(u * 0.05)}>
+            <Rule w={u * 0.1} u={u} />
+            <T s={u * 0.05} w={600} ls={0.22} o={0.7}>BY MIGUEL&apos;S</T>
+            <Rule w={u * 0.1} u={u} />
           </div>
         </div>
       );
 
-    case "6c": { // Caballito - chevron roof + tequila glass
-      const rw = size * 0.5;
-      const sq = rw * 0.7;
-      const bw = Math.max(3, size * 0.05);
+    case "6c": { // Caballito - chevron roof + tequila glass with level line
+      const mw = u * 0.46;
       return (
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: size * 0.06 }}>
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: size * 0.025 }}>
-            {/* Roof chevron - rotated square border */}
-            <div style={{ width: rw, height: rw / 2, overflow: "hidden", display: "flex", justifyContent: "center", flexShrink: 0 }}>
-              <div style={{ width: sq, height: sq, flexShrink: 0, marginTop: sq * 0.22, borderTop: `${bw}px solid ${color}`, borderLeft: `${bw}px solid ${color}`, transform: "rotate(45deg)", boxSizing: "border-box" as const }} />
-            </div>
-            {/* Tequila glass - trapezoid */}
-            <div style={{ width: size * 0.2, height: size * 0.24, background: color, clipPath: "polygon(0 0, 100% 0, 82% 100%, 18% 100%)", flexShrink: 0 }} />
-          </div>
-          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 700, fontSize: size * 0.12, letterSpacing: "0.12em" }}>EL TEJABAN</span>
-          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 600, fontSize: size * 0.033, letterSpacing: "0.3em", opacity: 0.7 }}>COCINA Y TEQUILERÍA · BY MIGUEL&apos;S</span>
+        <div style={col(u * 0.06)}>
+          <svg viewBox="0 0 100 92" width={mw} height={mw * 0.92} style={{ display: "block", flexShrink: 0 }} aria-hidden="true">
+            {/* Roof */}
+            <polyline points="7,42 50,8 93,42" fill="none" stroke={color} strokeWidth="9" strokeLinejoin="miter" strokeLinecap="butt" />
+            {/* Glass: rim band, level line (gap), body */}
+            <polygon points="31,50 69,50 67.9,57 32.1,57" fill={color} />
+            <polygon points="32.7,61 67.3,61 62.5,92 37.5,92" fill={color} />
+          </svg>
+          <T s={u * 0.12} w={700} ls={0.12} style={{ marginTop: u * 0.01 }}>EL TEJABAN</T>
+          <T s={u * 0.04} w={600} ls={0.14} o={0.75}>COCINA Y TEQUILERÍA · BY MIGUEL&apos;S</T>
         </div>
       );
     }
 
-    case "6d": { // Arcos - 3 filled pillars with rounded tops
-      const pw = size * 0.15;
-      const ph1 = size * 0.21;
-      const ph2 = size * 0.3;
+    case "6d": { // Arcos - 3 filled pillars with rounded tops on a base line
+      const pw = u * 0.15;
+      const ph1 = u * 0.21;
+      const ph2 = u * 0.3;
+      const pg = u * 0.045;
+      const arch = (h: number): CSSProperties => ({ width: pw, height: h, background: color, borderRadius: `${pw}px ${pw}px 0 0`, flexShrink: 0 });
       return (
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: size * 0.08 }}>
-          <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: size * 0.025 }}>
-            <div style={{ display: "flex", alignItems: "flex-end", gap: size * 0.045 }}>
-              <div style={{ width: pw, height: ph1, background: color, borderRadius: `${pw}px ${pw}px 0 0`, flexShrink: 0 }} />
-              <div style={{ width: pw, height: ph2, background: color, borderRadius: `${pw}px ${pw}px 0 0`, flexShrink: 0 }} />
-              <div style={{ width: pw, height: ph1, background: color, borderRadius: `${pw}px ${pw}px 0 0`, flexShrink: 0 }} />
+        <div style={col(u * 0.07)}>
+          <div style={col(u * 0.025)}>
+            <div style={{ display: "flex", alignItems: "flex-end", gap: pg }}>
+              <div style={arch(ph1)} />
+              <div style={arch(ph2)} />
+              <div style={arch(ph1)} />
             </div>
-            <div style={{ width: size * 0.65, height: Math.max(2, size * 0.02), background: color, flexShrink: 0 }} />
+            <div style={{ width: pw * 3 + pg * 2 + u * 0.1, height: Math.max(2, u * 0.022), background: color, flexShrink: 0 }} />
           </div>
-          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 700, fontSize: size * 0.11, letterSpacing: "0.2em" }}>EL TEJABAN</span>
-          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 600, fontSize: size * 0.033, letterSpacing: "0.3em", opacity: 0.7 }}>BY MIGUEL&apos;S</span>
+          <T s={u * 0.11} w={700} ls={0.2}>EL TEJABAN</T>
+          <T s={u * 0.046} w={600} ls={0.26} o={0.75}>BY MIGUEL&apos;S</T>
         </div>
       );
     }
 
-    case "6g": { // Bloques - stacked color blocks (colores fijos como letrero pintado)
-      const g = Math.max(2, size * 0.018);
-      const bh = size * 0.24;
-      const fs = size * 0.19;
-      const pd = size * 0.045;
+    case "6g": { // Bloques - stacked color blocks (fixed colors, like a painted sign)
+      const g = Math.max(2, u * 0.018);
+      const bh = u * 0.24;
+      const fs = u * 0.19;
+      const pd = u * 0.045;
       const main = "#C4502E";
       const dark = "#7E2F18";
       const tizne = "#2A251E";
       const cal = "#F3F1EA";
-      const txt: React.CSSProperties = { fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 900, fontSize: fs, color: cal, lineHeight: 1 };
+      const txt: CSSProperties = { fontFamily: SANS, fontWeight: 800, fontSize: fs, color: cal, lineHeight: 1, whiteSpace: "nowrap", display: "block" };
+      const block = (bg: string): CSSProperties => ({ height: bh, background: bg, padding: `0 ${pd}px`, display: "flex", alignItems: "center", flexShrink: 0 });
       return (
         <div style={{ display: "flex", flexDirection: "column", gap: g, alignItems: "flex-start" }}>
           {/* Row 1: EL + icon */}
           <div style={{ display: "flex", gap: g }}>
-            <div style={{ height: bh, background: dark, padding: `0 ${pd}px`, display: "flex", alignItems: "center" }}>
+            <div style={block(dark)}>
               <span style={txt}>EL</span>
             </div>
-            <div style={{ width: bh, height: bh, background: dark, display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <div style={{ width: bh * 0.45, height: bh * 0.6, background: cal, WebkitMask: "url(/svgs/tj-icono.svg) center/contain no-repeat", mask: "url(/svgs/tj-icono.svg) center/contain no-repeat" }} />
+            <div style={{ width: bh, height: bh, background: dark, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+              <div style={{ width: bh * 0.48, height: bh * 0.72, background: cal, WebkitMask: "url(/svgs/tj-icono.svg) center/contain no-repeat", mask: "url(/svgs/tj-icono.svg) center/contain no-repeat" }} />
             </div>
           </div>
           {/* Row 2: TEJA */}
-          <div style={{ height: bh, background: main, padding: `0 ${pd}px`, display: "flex", alignItems: "center", minWidth: size * 0.7 }}>
+          <div style={{ ...block(main), minWidth: u * 0.7, boxSizing: "border-box" }}>
             <span style={txt}>TEJA</span>
           </div>
           {/* Row 3: BAN + BY MIGUEL'S */}
           <div style={{ display: "flex", gap: g }}>
-            <div style={{ height: bh, background: main, padding: `0 ${pd}px`, display: "flex", alignItems: "center" }}>
+            <div style={block(main)}>
               <span style={txt}>BAN</span>
             </div>
-            <div style={{ height: bh, background: tizne, padding: `0 ${pd}px`, display: "flex", alignItems: "center" }}>
-              <span style={{ ...txt, fontSize: size * 0.06, fontWeight: 800, letterSpacing: "0.06em", whiteSpace: "nowrap" }}>BY MIGUEL&apos;S</span>
+            <div style={block(tizne)}>
+              <span style={{ ...txt, fontSize: u * 0.06, letterSpacing: "0.08em", marginRight: "-0.08em" }}>BY MIGUEL&apos;S</span>
             </div>
           </div>
         </div>
@@ -306,10 +402,10 @@ export default function LogoVisual({ logoId, size = 80 }: LogoVisualProps) {
 
     case "6f": // Firma - serif name + cursive "by Miguel's" + subtitle
       return (
-        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
-          <span style={{ fontFamily: "var(--font-dm-serif), serif", fontSize: size * 0.18, letterSpacing: "0.06em" }}>El Tejaban</span>
-          <span style={{ fontFamily: "var(--font-dm-serif), serif", fontStyle: "italic", fontSize: size * 0.13, opacity: 0.7 }}>by Miguel&apos;s</span>
-          <span style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 600, fontSize: size * 0.033, letterSpacing: "0.25em", opacity: 0.4, marginTop: 2 }}>COCINA Y TEQUILERÍA</span>
+        <div style={col(u * 0.05)}>
+          <T s={u * 0.19} serif ls={0.04}>El Tejaban</T>
+          <T s={u * 0.125} serif italic o={0.75}>by Miguel&apos;s</T>
+          <T s={u * 0.045} w={600} ls={0.24} o={0.6} style={{ marginTop: u * 0.03 }}>COCINA Y TEQUILERÍA</T>
         </div>
       );
 

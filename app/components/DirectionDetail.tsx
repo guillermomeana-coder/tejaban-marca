@@ -1,4 +1,5 @@
 import brandData from "@/app/data/brand-data.json";
+import SlideDeck from "./SlideDeck";
 
 interface DirectionData {
   id: string;
@@ -36,10 +37,6 @@ function getColors(id: string) {
   return result;
 }
 
-function getDirBg(id: string) {
-  if (id === "noche") return "#2A251E";
-  return "#F3F1EA";
-}
 function getDirFg(id: string) {
   if (id === "noche") return "#F3F1EA";
   if (id === "talavera") return "#1F3A4D";
@@ -134,17 +131,17 @@ export default function DirectionDetail({
   index: number;
 }) {
   const colors = getColors(direction.id);
-  const bg = getDirBg(direction.id);
   const fg = getDirFg(direction.id);
   const isNoche = direction.id === "noche";
   const useSerif = isNoche;
 
   return (
     <div
+      className="r-direction"
       style={{
         paddingTop: 56,
         paddingBottom: 56,
-        borderTop: "1px solid #D9D3C7",
+        borderTop: index === 0 ? "none" : "1px solid #D9D3C7",
       }}
     >
       {/* Direction header */}
@@ -159,7 +156,7 @@ export default function DirectionDetail({
             marginBottom: 4,
           }}
         >
-          Direccion {String(index + 1).padStart(2, "0")}
+          Direcci&oacute;n {String(index + 1).padStart(2, "0")}
         </p>
         <h2
           style={{
@@ -177,42 +174,7 @@ export default function DirectionDetail({
         <p style={{ fontSize: 16, color: "#4A4A4A" }}>{direction.subtitle}</p>
       </div>
 
-      {/* Swipe instruction */}
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 10,
-          marginBottom: 12,
-          padding: "10px 16px",
-          background: "#FBFAF7",
-          border: "1px solid #D9D3C7",
-          borderRadius: 6,
-        }}
-      >
-        <span style={{ fontSize: 18 }}>&#8594;</span>
-        <span style={{ fontSize: 13, color: "#2A251E", fontWeight: 600 }}>
-          Desliza hacia la derecha para ver las 6 l&aacute;minas
-        </span>
-        <span
-          className="scroll-hint"
-          style={{ fontSize: 11, color: "#C4502E", fontWeight: 700, letterSpacing: "0.1em", marginLeft: "auto" }}
-        >
-          1 / 6
-        </span>
-      </div>
-
-      {/* Horizontal scroll container for 6 slides */}
-      <div
-        className="hide-scrollbar r-dir-slides"
-        style={{
-          overflowX: "auto",
-          display: "flex",
-          gap: 1,
-          background: "#D9D3C7",
-          paddingBottom: 1,
-        }}
-      >
+      <SlideDeck total={6} label={direction.name}>
         {/* Slide 1: Portada — each direction has its own color + visual */}
         <div
           style={{
@@ -258,7 +220,7 @@ export default function DirectionDetail({
                   mask: "url(/svgs/tj-icono.svg) center/contain no-repeat",
                 }} />
               </div>
-              <h3 style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 700, fontSize: 36, letterSpacing: "0.14em", marginBottom: 4 }}>EL TEJABAN</h3>
+              <h3 className="r-portada-name" style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 700, fontSize: 36, lineHeight: 1.15, letterSpacing: "0.14em", marginBottom: 6, whiteSpace: "nowrap" }}>EL TEJABAN</h3>
               <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.3em", opacity: 0.6 }}>BY MIGUEL&apos;S</p>
             </div>
           )}
@@ -267,14 +229,14 @@ export default function DirectionDetail({
           {direction.id === "toldo" && (
             <div style={{ marginBottom: 20 }}>
               <div style={{ display: "flex", flexDirection: "column", gap: 4, marginBottom: 12 }}>
-                <div style={{ display: "flex", gap: 4, alignItems: "flex-start" }}>
-                  <span style={{ background: "#7E2F18", color: "#F3F1EA", padding: "8px 14px", fontSize: 32, fontWeight: 800, lineHeight: 1 }}>EL</span>
-                  <div style={{ width: 50, height: 50, background: "#7E2F18", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <div style={{ width: 30, height: 44, background: "#F3F1EA", WebkitMask: "url(/svgs/tj-icono.svg) center/contain no-repeat", mask: "url(/svgs/tj-icono.svg) center/contain no-repeat" }} />
+                <div style={{ display: "flex", gap: 4 }}>
+                  <span style={{ background: "#7E2F18", color: "#F3F1EA", height: 52, padding: "0 14px", display: "flex", alignItems: "center", fontSize: 32, fontWeight: 800, lineHeight: 1 }}>EL</span>
+                  <div style={{ width: 52, height: 52, background: "#7E2F18", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <div style={{ width: 26, height: 39, background: "#F3F1EA", WebkitMask: "url(/svgs/tj-icono.svg) center/contain no-repeat", mask: "url(/svgs/tj-icono.svg) center/contain no-repeat" }} />
                   </div>
                 </div>
-                <span style={{ background: "#7E2F18", color: "#F3F1EA", padding: "8px 14px", fontSize: 32, fontWeight: 800, lineHeight: 1, alignSelf: "flex-start" }}>TEJA</span>
-                <span style={{ background: "#7E2F18", color: "#F3F1EA", padding: "8px 14px", fontSize: 32, fontWeight: 800, lineHeight: 1, alignSelf: "flex-start" }}>BAN</span>
+                <span style={{ background: "#7E2F18", color: "#F3F1EA", height: 52, padding: "0 14px", display: "flex", alignItems: "center", fontSize: 32, fontWeight: 800, lineHeight: 1, alignSelf: "flex-start" }}>TEJA</span>
+                <span style={{ background: "#7E2F18", color: "#F3F1EA", height: 52, padding: "0 14px", display: "flex", alignItems: "center", fontSize: 32, fontWeight: 800, lineHeight: 1, alignSelf: "flex-start" }}>BAN</span>
               </div>
               <p style={{ fontSize: 10, fontWeight: 600, letterSpacing: "0.3em", opacity: 0.6 }}>BY MIGUEL&apos;S</p>
             </div>
@@ -347,7 +309,7 @@ export default function DirectionDetail({
 
           <div className="r-dir-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 20 }}>
             <div style={{ background: "#F3F1EA", padding: "14px 18px" }}>
-              <p style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", color: "#4A4A4A", opacity: 0.5, marginBottom: 4 }}>Publico</p>
+              <p style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", color: "#4A4A4A", opacity: 0.5, marginBottom: 4 }}>P&uacute;blico</p>
               <p style={{ fontSize: 13, color: "#2A251E", lineHeight: 1.5 }}>{direction.audience}</p>
             </div>
             <div style={{ background: "#F3F1EA", padding: "14px 18px" }}>
@@ -396,44 +358,61 @@ export default function DirectionDetail({
           </p>
           <div className="r-dir-grid-2" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 1, background: "#D9D3C7" }}>
             {[
-              { label: "Principal", inverted: false },
-              { label: "Sobre color", inverted: true },
-              { label: "Horizontal", inverted: false },
-              { label: "Reducido", inverted: false },
+              { label: "Principal", inverted: false, svg: "/svgs/tj-icono.svg" },
+              { label: "Sobre color", inverted: true, svg: "/svgs/tj-icono.svg" },
+              { label: "Horizontal", inverted: false, svg: "/svgs/tj-techo.svg" },
+              { label: "Reducido", inverted: false, svg: "/svgs/tj-charro.svg" },
             ].map((variant) => (
               <div
                 key={variant.label}
                 style={{
-                  background: variant.inverted ? bg : "#F3F1EA",
+                  background: variant.inverted ? (isNoche ? "#2A251E" : fg) : "#F3F1EA",
                   color: variant.inverted ? (isNoche ? "#C5994E" : "#F3F1EA") : (isNoche ? "#2A251E" : fg),
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",
                   justifyContent: "center",
-                  padding: "32px 16px",
-                  minHeight: 160,
+                  padding: "28px 12px 20px",
+                  minHeight: 220,
                 }}
               >
-                {/* Use CSS mask for icon */}
+                {/* Lockup: mark via CSS mask + name where the variant carries it */}
                 <div
                   style={{
-                    width: 48,
-                    height: 72,
-                    background: "currentColor",
-                    WebkitMask:
-                      variant.label === "Horizontal"
-                        ? "url(/svgs/tj-techo.svg) center/contain no-repeat"
-                        : variant.label === "Reducido"
-                        ? "url(/svgs/tj-charro.svg) center/contain no-repeat"
-                        : "url(/svgs/tj-icono.svg) center/contain no-repeat",
-                    mask:
-                      variant.label === "Horizontal"
-                        ? "url(/svgs/tj-techo.svg) center/contain no-repeat"
-                        : variant.label === "Reducido"
-                        ? "url(/svgs/tj-charro.svg) center/contain no-repeat"
-                        : "url(/svgs/tj-icono.svg) center/contain no-repeat",
+                    flex: 1,
+                    display: "flex",
+                    flexDirection: variant.label === "Horizontal" ? "row" : "column",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    gap: variant.label === "Horizontal" ? 10 : 12,
                   }}
-                />
+                >
+                  <div
+                    style={{
+                      width: variant.label === "Horizontal" ? 40 : 48,
+                      height: variant.label === "Horizontal" ? 26 : 72,
+                      flexShrink: 0,
+                      background: "currentColor",
+                      WebkitMask: `url(${variant.svg}) center/contain no-repeat`,
+                      mask: `url(${variant.svg}) center/contain no-repeat`,
+                    }}
+                  />
+                  {variant.label !== "Reducido" && (
+                    <span
+                      style={{
+                        fontFamily: useSerif ? "var(--font-dm-serif), serif" : "var(--font-montserrat), sans-serif",
+                        fontWeight: useSerif ? 400 : 800,
+                        fontSize: useSerif ? 16 : 12,
+                        letterSpacing: useSerif ? "0.03em" : "0.14em",
+                        marginRight: useSerif ? "-0.03em" : "-0.14em",
+                        lineHeight: 1,
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {useSerif ? "El Tejaban" : "EL TEJABAN"}
+                    </span>
+                  )}
+                </div>
                 <p
                   style={{
                     fontFamily: "var(--font-jetbrains), monospace",
@@ -441,7 +420,7 @@ export default function DirectionDetail({
                     textTransform: "uppercase",
                     letterSpacing: "0.1em",
                     opacity: 0.6,
-                    marginTop: 12,
+                    marginTop: 16,
                   }}
                 >
                   {variant.label}
@@ -471,7 +450,7 @@ export default function DirectionDetail({
               marginBottom: 24,
             }}
           >
-            Color, Letra y Patron
+            Color, Letra y Patr&oacute;n
           </p>
 
           <div className="r-dir-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 32 }}>
@@ -498,8 +477,8 @@ export default function DirectionDetail({
 
             {/* Typography */}
             <div>
-              <p style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", color: "#4A4A4A", opacity: 0.5, marginBottom: 12 }}>Tipografia</p>
-              <p style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 800, fontSize: 24, color: "#2A251E", marginBottom: 8 }}>Montserrat Bold</p>
+              <p style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", color: "#4A4A4A", opacity: 0.5, marginBottom: 12 }}>Tipograf&iacute;a</p>
+              <p style={{ fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 800, fontSize: 24, lineHeight: 1.2, color: "#2A251E", marginBottom: 8 }}>Montserrat Bold</p>
               <p style={{ fontFamily: "var(--font-montserrat), sans-serif", fontSize: 15, color: "#4A4A4A", marginBottom: 8 }}>Montserrat Regular para textos</p>
               {useSerif && (
                 <p style={{ fontFamily: "var(--font-dm-serif), serif", fontSize: 24, color: "#2A251E", marginBottom: 8 }}>DM Serif Display</p>
@@ -509,7 +488,7 @@ export default function DirectionDetail({
 
             {/* Pattern */}
             <div>
-              <p style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", color: "#4A4A4A", opacity: 0.5, marginBottom: 12 }}>Patron</p>
+              <p style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", color: "#4A4A4A", opacity: 0.5, marginBottom: 12 }}>Patr&oacute;n</p>
               <PatternPreview id={direction.id} />
               <p style={{ fontSize: 12, color: "#4A4A4A", opacity: 0.6, marginTop: 10, lineHeight: 1.5 }}>{direction.pattern}</p>
             </div>
@@ -542,7 +521,7 @@ export default function DirectionDetail({
           <div className="r-dir-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32 }}>
             <div>
               <p style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", color: "#4A4A4A", opacity: 0.5, marginBottom: 10 }}>Atributos de voz</p>
-              <div style={{ display: "flex", gap: 8, marginBottom: 24 }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 24 }}>
                 {direction.voice.map((v) => (
                   <span
                     key={v}
@@ -580,7 +559,7 @@ export default function DirectionDetail({
             </div>
 
             <div>
-              <p style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", color: "#4A4A4A", opacity: 0.5, marginBottom: 10 }}>Fotografia</p>
+              <p style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", color: "#4A4A4A", opacity: 0.5, marginBottom: 10 }}>Fotograf&iacute;a</p>
               <p style={{ fontSize: 13, color: "#4A4A4A", lineHeight: 1.6, marginBottom: 24 }}>{direction.photography}</p>
 
               <p style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", color: "#4A4A4A", opacity: 0.5, marginBottom: 10 }}>Ejemplo de posts</p>
@@ -663,6 +642,10 @@ export default function DirectionDetail({
                 </p>
               </div>
             ))}
+            {/* Fillers so an incomplete last row keeps the same background */}
+            {Array.from({ length: (4 - (direction.applications.length % 4)) % 4 }).map((_, i) => (
+              <div key={`filler-${i}`} aria-hidden="true" style={{ background: "#F3F1EA", minHeight: 80 }} />
+            ))}
           </div>
 
           <p
@@ -677,8 +660,7 @@ export default function DirectionDetail({
             Estos son ejemplos. La lista final se ajusta al presupuesto y los tiempos de apertura.
           </p>
         </div>
-      </div>
-
+      </SlideDeck>
     </div>
   );
 }
