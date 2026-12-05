@@ -76,3 +76,26 @@ html {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* ── Responsive overrides ── */
+@media (max-width: 768px) {
+  .r-main { padding: 0 14px !important; }
+  .r-title { font-size: 28px !important; }
+  .r-1col { grid-template-columns: 1fr !important; }
+  .r-2col { grid-template-columns: repeat(2, 1fr) !important; }
+  .r-logo-preview { grid-template-columns: 1fr !important; }
+  .r-matrix { min-width: 600px !important; grid-template-columns: 120px repeat(4, 1fr) !important; }
+  .r-nav { gap: 12px !important; flex-wrap: wrap !important; }
+  .r-nav a { font-size: 10px !important; letter-spacing: 0.08em !important; }
+  .r-rec-title { font-size: 16px !important; }
+  .r-step { gap: 10px !important; }
+  .r-section { padding-top: 40px !important; padding-bottom: 40px !important; }
+  .r-logo-header { flex-wrap: wrap !important; gap: 6px !important; }
+  .r-logo-header .r-concept { margin-left: 0 !important; font-size: 11px !important; }
+  .r-size-bar { flex-wrap: wrap !important; gap: 12px !important; }
+  .r-size-text { display: none !important; }
+  .r-dir-slides > div { min-width: calc(100vw - 28px) !important; width: calc(100vw - 28px) !important; padding: 24px 16px !important; min-height: auto !important; }
+  .r-dir-grid { grid-template-columns: 1fr !important; }
+  .r-dir-grid-2 { grid-template-columns: repeat(2, 1fr) !important; }
+  .r-footer { flex-direction: column !important; align-items: flex-start !important; }
+}

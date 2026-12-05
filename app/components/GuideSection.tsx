@@ -47,9 +47,10 @@ const allLogos = [
 
 export default function GuideSection() {
   return (
-    <section id="guia" style={{ paddingTop: 56, paddingBottom: 64 }}>
+    <section id="guia" className="r-section" style={{ paddingTop: 56, paddingBottom: 64 }}>
       {/* Title */}
       <h1
+        className="r-title"
         style={{
           fontFamily: "var(--font-montserrat), sans-serif",
           fontWeight: 800,
@@ -64,6 +65,7 @@ export default function GuideSection() {
 
       {/* 3 steps in a row */}
       <div
+        className="r-1col"
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(3, 1fr)",
@@ -125,6 +127,7 @@ export default function GuideSection() {
 
       {/* 3 recommendation cards */}
       <div
+        className="r-1col"
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(3, 1fr)",
@@ -250,6 +253,7 @@ export default function GuideSection() {
         Logos nuevos
       </p>
       <div
+        className="r-2col"
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(5, 1fr)",
@@ -314,6 +318,7 @@ export default function GuideSection() {
         Ajustes del logo actual
       </p>
       <div
+        className="r-2col"
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(3, 1fr)",
@@ -366,6 +371,7 @@ export default function GuideSection() {
 
       {/* Footer note */}
       <div
+        className="r-1col"
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(3, 1fr)",

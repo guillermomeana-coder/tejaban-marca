@@ -11,6 +11,7 @@ const links = [
 export default function Navigation() {
   return (
     <nav
+      className="r-nav"
       style={{
         display: "flex",
         gap: 24,

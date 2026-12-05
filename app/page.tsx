@@ -8,7 +8,7 @@ import DirectionDetail from "./components/DirectionDetail";
 
 export default function Home() {
   return (
-    <main style={{ maxWidth: 1120, margin: "0 auto", padding: "0 32px" }}>
+    <main className="r-main" style={{ maxWidth: 1120, margin: "0 auto", padding: "0 32px" }}>
       <Navigation />
 
       {/* 1. Guide + Recommendations */}
@@ -32,6 +32,7 @@ export default function Home() {
 
       {/* Footer */}
       <footer
+        className="r-footer"
         style={{
           padding: "48px 0",
           marginTop: 64,

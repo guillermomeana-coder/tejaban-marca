@@ -21,6 +21,7 @@ export default function LogoCard({ logo }: { logo: LogoData }) {
     >
       {/* Header */}
       <div
+        className="r-logo-header"
         style={{
           padding: "16px 20px",
           display: "flex",
@@ -51,6 +52,7 @@ export default function LogoCard({ logo }: { logo: LogoData }) {
           {logo.name}
         </span>
         <span
+          className="r-concept"
           style={{
             fontSize: 13,
             color: "#4A4A4A",
@@ -62,7 +64,7 @@ export default function LogoCard({ logo }: { logo: LogoData }) {
       </div>
 
       {/* 2-column: logo on light + logo on terracotta */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1, background: "#D9D3C7" }}>
+      <div className="r-logo-preview" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1, background: "#D9D3C7" }}>
         <div
           style={{
             background: "#F3F1EA",
@@ -94,6 +96,7 @@ export default function LogoCard({ logo }: { logo: LogoData }) {
       {/* Size test bar */}
       {logo.sizeTest && (
         <div
+          className="r-size-bar"
           style={{
             padding: "12px 20px",
             borderTop: "1px solid #D9D3C7",
@@ -129,14 +132,14 @@ export default function LogoCard({ logo }: { logo: LogoData }) {
               <span style={{ fontFamily: "var(--font-jetbrains), monospace", fontSize: 9, color: "#4A4A4A", opacity: 0.4 }}>20px</span>
             </div>
           </div>
-          <p style={{ fontSize: 12, color: "#4A4A4A", opacity: 0.6, marginLeft: "auto" }}>
+          <p className="r-size-text" style={{ fontSize: 12, color: "#4A4A4A", opacity: 0.6, marginLeft: "auto" }}>
             {logo.sizeTest}
           </p>
         </div>
       )}
 
       {/* 2-column rationale: QUE SE HIZO + POR QUE */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1, background: "#D9D3C7" }}>
+      <div className="r-logo-preview" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1, background: "#D9D3C7" }}>
         <div style={{ background: "#FBFAF7", padding: "16px 20px" }}>
           <p
             style={{
@@ -176,7 +179,7 @@ export default function LogoCard({ logo }: { logo: LogoData }) {
       </div>
 
       {/* Footer strip: Conviene si / Cuidado */}
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1, background: "#D9D3C7" }}>
+      <div className="r-logo-preview" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1, background: "#D9D3C7" }}>
         <div style={{ background: "#FBFAF7", padding: "12px 20px" }}>
           <p style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", color: "#2A251E", opacity: 0.5, marginBottom: 4 }}>
             Conviene si...

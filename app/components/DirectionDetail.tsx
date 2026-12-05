@@ -179,7 +179,7 @@ export default function DirectionDetail({
 
       {/* Horizontal scroll container for 6 slides */}
       <div
-        className="hide-scrollbar"
+        className="hide-scrollbar r-dir-slides"
         style={{
           overflowX: "auto",
           display: "flex",
@@ -320,7 +320,7 @@ export default function DirectionDetail({
             {direction.description}
           </p>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 20 }}>
+          <div className="r-dir-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16, marginBottom: 20 }}>
             <div style={{ background: "#F3F1EA", padding: "14px 18px" }}>
               <p style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", color: "#4A4A4A", opacity: 0.5, marginBottom: 4 }}>Publico</p>
               <p style={{ fontSize: 13, color: "#2A251E", lineHeight: 1.5 }}>{direction.audience}</p>
@@ -331,7 +331,7 @@ export default function DirectionDetail({
             </div>
           </div>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 1, background: "#D9D3C7" }}>
+          <div className="r-dir-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 1, background: "#D9D3C7" }}>
             <div style={{ background: "#F3F1EA", padding: "12px 16px" }}>
               <p style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", color: "#4A4A4A", opacity: 0.5, marginBottom: 4 }}>Se queda</p>
               <p style={{ fontSize: 12, color: "#2A251E", lineHeight: 1.5 }}>{direction.stays}</p>
@@ -369,7 +369,7 @@ export default function DirectionDetail({
           >
             Logotipo
           </p>
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 1, background: "#D9D3C7" }}>
+          <div className="r-dir-grid-2" style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 1, background: "#D9D3C7" }}>
             {[
               { label: "Principal", inverted: false },
               { label: "Sobre color", inverted: true },
@@ -449,7 +449,7 @@ export default function DirectionDetail({
             Color, Letra y Patron
           </p>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 32 }}>
+          <div className="r-dir-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 32 }}>
             {/* Colors */}
             <div>
               <p style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", color: "#4A4A4A", opacity: 0.5, marginBottom: 12 }}>Paleta</p>
@@ -514,7 +514,7 @@ export default function DirectionDetail({
             Voz y Redes
           </p>
 
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32 }}>
+          <div className="r-dir-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 32 }}>
             <div>
               <p style={{ fontSize: 10, fontWeight: 800, letterSpacing: "0.1em", textTransform: "uppercase", color: "#4A4A4A", opacity: 0.5, marginBottom: 10 }}>Atributos de voz</p>
               <div style={{ display: "flex", gap: 8, marginBottom: 24 }}>
@@ -605,6 +605,7 @@ export default function DirectionDetail({
           </p>
 
           <div
+            className="r-dir-grid-2"
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(4, 1fr)",

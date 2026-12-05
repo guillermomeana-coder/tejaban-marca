@@ -78,6 +78,7 @@ export default function ComboMatrix() {
   return (
     <section
       id="combinaciones"
+      className="r-section"
       style={{ paddingTop: 64, paddingBottom: 64 }}
     >
       <h2
@@ -102,7 +103,7 @@ export default function ComboMatrix() {
             gridTemplateColumns: "190px repeat(4, 1fr)",
             gap: 1,
             background: "#D9D3C7",
-            minWidth: 800,
+            minWidth: 700,
           }}
         >
           {/* Header row */}

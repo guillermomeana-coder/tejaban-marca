@@ -3,7 +3,7 @@ import LogoCard from "./LogoCard";
 
 export default function LogoGrid() {
   return (
-    <section id="logos" style={{ paddingTop: 64, paddingBottom: 64 }}>
+    <section id="logos" className="r-section" style={{ paddingTop: 64, paddingBottom: 64 }}>
       {/* New logos section */}
       <h2
         style={{
@@ -20,6 +20,7 @@ export default function LogoGrid() {
       </p>
 
       <div
+        className="r-1col"
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(2, 1fr)",
@@ -48,6 +49,7 @@ export default function LogoGrid() {
       </p>
 
       <div
+        className="r-1col"
         style={{
           display: "grid",
           gridTemplateColumns: "repeat(2, 1fr)",
