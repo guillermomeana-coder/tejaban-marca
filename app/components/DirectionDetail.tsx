@@ -177,6 +177,31 @@ export default function DirectionDetail({
         <p style={{ fontSize: 16, color: "#4A4A4A" }}>{direction.subtitle}</p>
       </div>
 
+      {/* Swipe instruction */}
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: 10,
+          marginBottom: 12,
+          padding: "10px 16px",
+          background: "#FBFAF7",
+          border: "1px solid #D9D3C7",
+          borderRadius: 6,
+        }}
+      >
+        <span style={{ fontSize: 18 }}>&#8594;</span>
+        <span style={{ fontSize: 13, color: "#2A251E", fontWeight: 600 }}>
+          Desliza hacia la derecha para ver las 6 l&aacute;minas
+        </span>
+        <span
+          className="scroll-hint"
+          style={{ fontSize: 11, color: "#C4502E", fontWeight: 700, letterSpacing: "0.1em", marginLeft: "auto" }}
+        >
+          1 / 6
+        </span>
+      </div>
+
       {/* Horizontal scroll container for 6 slides */}
       <div
         className="hide-scrollbar r-dir-slides"
@@ -654,20 +679,6 @@ export default function DirectionDetail({
         </div>
       </div>
 
-      {/* Scroll hint */}
-      <p
-        className="scroll-hint"
-        style={{
-          fontSize: 10,
-          color: "#4A4A4A",
-          opacity: 0.4,
-          marginTop: 8,
-          letterSpacing: "0.1em",
-          textTransform: "uppercase",
-        }}
-      >
-        Deslizar para ver las 6 láminas →
-      </p>
     </div>
   );
 }
