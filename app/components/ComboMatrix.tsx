@@ -178,6 +178,7 @@ export default function ComboMatrix() {
                 return (
                   <div
                     key={`${logo.id}-${dir.id}`}
+                    className="matrix-cell"
                     style={{
                       background: "#FBFAF7",
                       display: "flex",

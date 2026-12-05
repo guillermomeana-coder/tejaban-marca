@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Montserrat, DM_Serif_Display, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import Preloader from "./components/Preloader";
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -33,7 +34,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="es"
       className={`${montserrat.variable} ${dmSerif.variable} ${jetbrains.variable} antialiased`}
     >
-      <body>{children}</body>
+      <body>
+        <Preloader />
+        {children}
+      </body>
     </html>
   );
 }

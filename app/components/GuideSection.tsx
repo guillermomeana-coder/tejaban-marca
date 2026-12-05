@@ -1,5 +1,6 @@
 import brandData from "@/app/data/brand-data.json";
 import LogoVisual from "./LogoVisuals";
+import ScrollReveal from "./ScrollReveal";
 
 const steps = [
   {
@@ -50,7 +51,7 @@ export default function GuideSection() {
     <section id="guia" className="r-section" style={{ paddingTop: 56, paddingBottom: 64 }}>
       {/* Title */}
       <h1
-        className="r-title"
+        className="r-title animate-title"
         style={{
           fontFamily: "var(--font-montserrat), sans-serif",
           fontWeight: 800,
@@ -73,43 +74,45 @@ export default function GuideSection() {
           marginBottom: 64,
         }}
       >
-        {steps.map((step) => (
-          <div key={step.number} style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
-            {/* Circled number */}
-            <div
-              style={{
-                width: 34,
-                height: 34,
-                minWidth: 34,
-                background: "#2A251E",
-                color: "#F3F1EA",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontSize: 14,
-                fontWeight: 700,
-                fontFamily: "var(--font-montserrat), sans-serif",
-                borderRadius: "50%",
-              }}
-            >
-              {step.number}
-            </div>
-            <div>
-              <p
+        {steps.map((step, i) => (
+          <ScrollReveal key={step.number} delay={i * 0.1}>
+            <div style={{ display: "flex", gap: 14, alignItems: "flex-start" }}>
+              {/* Circled number */}
+              <div
                 style={{
+                  width: 34,
+                  height: 34,
+                  minWidth: 34,
+                  background: "#2A251E",
+                  color: "#F3F1EA",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
+                  fontSize: 14,
                   fontWeight: 700,
-                  fontSize: 15,
-                  color: "#2A251E",
-                  marginBottom: 4,
+                  fontFamily: "var(--font-montserrat), sans-serif",
+                  borderRadius: "50%",
                 }}
               >
-                {step.title}
-              </p>
-              <p style={{ fontSize: 14, color: "#4A4A4A", lineHeight: 1.5 }}>
-                {step.description}
-              </p>
+                {step.number}
+              </div>
+              <div>
+                <p
+                  style={{
+                    fontWeight: 700,
+                    fontSize: 15,
+                    color: "#2A251E",
+                    marginBottom: 4,
+                  }}
+                >
+                  {step.title}
+                </p>
+                <p style={{ fontSize: 14, color: "#4A4A4A", lineHeight: 1.5 }}>
+                  {step.description}
+                </p>
+              </div>
             </div>
-          </div>
+          </ScrollReveal>
         ))}
       </div>
 
@@ -144,6 +147,7 @@ export default function GuideSection() {
           return (
             <div
               key={rec.name}
+              className="rec-card"
               style={{
                 background: "#FBFAF7",
                 border: "1px solid #D9D3C7",
@@ -264,6 +268,7 @@ export default function GuideSection() {
         {brandData.logos.new.map((logo) => (
           <div
             key={logo.id}
+            className="thumb-hover"
             style={{
               background: "#F3F1EA",
               border: "1px solid #D9D3C7",
@@ -329,6 +334,7 @@ export default function GuideSection() {
         {brandData.logos.adjustments.map((logo) => (
           <div
             key={logo.id}
+            className="thumb-hover"
             style={{
               background: "#F3F1EA",
               border: "1px solid #D9D3C7",

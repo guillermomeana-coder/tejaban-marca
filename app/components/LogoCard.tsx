@@ -14,6 +14,7 @@ interface LogoData {
 export default function LogoCard({ logo }: { logo: LogoData }) {
   return (
     <div
+      className="card-hover"
       style={{
         background: "#FBFAF7",
         border: "1px solid #D9D3C7",
@@ -66,6 +67,7 @@ export default function LogoCard({ logo }: { logo: LogoData }) {
       {/* 2-column: logo on light + logo on terracotta */}
       <div className="r-logo-preview" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1, background: "#D9D3C7" }}>
         <div
+          className="logo-preview-hover"
           style={{
             background: "#F3F1EA",
             display: "flex",
@@ -79,6 +81,7 @@ export default function LogoCard({ logo }: { logo: LogoData }) {
           <LogoVisual logoId={logo.id} size={90} />
         </div>
         <div
+          className="logo-preview-hover"
           style={{
             background: "#C4502E",
             display: "flex",

@@ -99,3 +99,138 @@ html {
   .r-dir-grid-2 { grid-template-columns: repeat(2, 1fr) !important; }
   .r-footer { flex-direction: column !important; align-items: flex-start !important; }
 }
+
+/* ── Animations ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-title {
+  animation: fadeInUp 0.8s ease both;
+}
+
+/* Hover effects for cards */
+.card-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 32px rgba(42,37,30,0.12);
+}
+
+/* Logo preview hover */
+.logo-preview-hover {
+  transition: transform 0.4s ease;
+}
+.logo-preview-hover:hover {
+  transform: scale(1.08);
+}
+
+/* Recommendation card glow */
+.rec-card {
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.rec-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(196,80,46,0.15);
+  border-color: #C4502E;
+}
+
+/* Combo matrix cell hover */
+.matrix-cell {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+}
+.matrix-cell:hover {
+  transform: scale(1.06);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  z-index: 10;
+}
+
+/* Thumbnail hover */
+.thumb-hover {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: default;
+}
+.thumb-hover:hover {
+  transform: scale(1.05);
+  box-shadow: 0 8px 24px rgba(42,37,30,0.1);
+}
+
+/* Direction slide scroll hint animation */
+@keyframes nudgeRight {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(8px); }
+}
+.scroll-hint {
+  animation: nudgeRight 2s ease-in-out infinite;
+}
+
+/* Preloader pulse */
+@keyframes preloaderPulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* Section divider animation */
+.section-divider {
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #C4502E, transparent);
+  margin: 48px 0;
+  animation: dividerGrow 1s ease both;
+  transform-origin: center;
+}
+@keyframes dividerGrow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Smooth entrance for hero number circles */
+.step-circle {
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+.step-circle:hover {
+  transform: scale(1.15);
+  background: #C4502E !important;
+}
+
+/* Logo card shimmer on hover */
+.card-hover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.08) 50%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+.card-hover {
+  position: relative;
+  overflow: hidden;
+}
+.card-hover:hover::after {
+  opacity: 1;
+}
+
+/* Mockup float animation */
+@keyframes floatUp {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.mockup-float {
+  animation: floatUp 4s ease-in-out infinite;
+}
+.mockup-float:nth-child(2) { animation-delay: 1s; }
+.mockup-float:nth-child(3) { animation-delay: 2s; }
+.mockup-float:nth-child(4) { animation-delay: 3s; }

@@ -656,6 +656,7 @@ export default function DirectionDetail({
 
       {/* Scroll hint */}
       <p
+        className="scroll-hint"
         style={{
           fontSize: 10,
           color: "#4A4A4A",

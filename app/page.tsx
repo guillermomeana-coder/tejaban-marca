@@ -5,6 +5,12 @@ import ComboMatrix from "./components/ComboMatrix";
 import LogoGrid from "./components/LogoGrid";
 import DiagnosticSection from "./components/DiagnosticSection";
 import DirectionDetail from "./components/DirectionDetail";
+import MockupSection from "./components/MockupSection";
+import ScrollReveal from "./components/ScrollReveal";
+
+function Divider() {
+  return <div className="section-divider" />;
+}
 
 export default function Home() {
   return (
@@ -14,14 +20,22 @@ export default function Home() {
       {/* 1. Guide + Recommendations */}
       <GuideSection />
 
+      <Divider />
+
       {/* 2. Combo Matrix */}
       <ComboMatrix />
 
-      {/* 3. Logo Grid (5 new + 6 adjustments) */}
+      <Divider />
+
+      {/* 3. Logo Grid */}
       <LogoGrid />
+
+      <Divider />
 
       {/* 4. Diagnostic */}
       <DiagnosticSection />
+
+      <Divider />
 
       {/* 5. Direction Details */}
       <div id="direcciones">
@@ -30,28 +44,35 @@ export default function Home() {
         ))}
       </div>
 
+      <Divider />
+
+      {/* 6. Mockups */}
+      <MockupSection />
+
       {/* Closing note */}
-      <div
-        style={{
-          marginTop: 64,
-          padding: "40px 32px",
-          background: "#FBFAF7",
-          border: "1px solid #D9D3C7",
-          textAlign: "center",
-        }}
-      >
-        <p
+      <ScrollReveal>
+        <div
           style={{
-            fontSize: 15,
-            color: "#2A251E",
-            lineHeight: 1.7,
-            maxWidth: 600,
-            margin: "0 auto",
+            marginTop: 64,
+            padding: "40px 32px",
+            background: "#FBFAF7",
+            border: "1px solid #D9D3C7",
+            textAlign: "center",
           }}
         >
-          Esto es un muestreo. Su respuesta nos ayudar&aacute; a profundizar sobre alguno de estos conceptos u otro diferente que quieran explorar.
-        </p>
-      </div>
+          <p
+            style={{
+              fontSize: 15,
+              color: "#2A251E",
+              lineHeight: 1.7,
+              maxWidth: 600,
+              margin: "0 auto",
+            }}
+          >
+            Esto es un muestreo. Su respuesta nos ayudar&aacute; a profundizar sobre alguno de estos conceptos u otro diferente que quieran explorar.
+          </p>
+        </div>
+      </ScrollReveal>
 
       {/* Footer */}
       <footer
