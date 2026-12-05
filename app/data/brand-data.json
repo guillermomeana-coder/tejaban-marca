@@ -224,6 +224,16 @@
         "sizeTest": "Se reconoce en los tres tamaños."
       },
       {
+        "id": "6g",
+        "name": "Bloques",
+        "concept": "Letrero pintado a mano.",
+        "description": "El nombre se apila en bloques de color, como un letrero de cantina pintado. El ícono entra en su propia caja.",
+        "why": "Grande, directo y alegre. Se lee desde lejos y se recuerda por el color.",
+        "goodFor": "Fachada, cartel, bolsas, redes. La versión más llamativa.",
+        "warning": "Es la menos premium. Hay que cuidar que no parezca cadena.",
+        "sizeTest": "A 20 px se reduce a solo los bloques de color sin texto."
+      },
+      {
         "id": "6f",
         "name": "Firma",
         "concept": "El nombre, firmado por Miguel.",

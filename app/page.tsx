@@ -30,6 +30,29 @@ export default function Home() {
         ))}
       </div>
 
+      {/* Closing note */}
+      <div
+        style={{
+          marginTop: 64,
+          padding: "40px 32px",
+          background: "#FBFAF7",
+          border: "1px solid #D9D3C7",
+          textAlign: "center",
+        }}
+      >
+        <p
+          style={{
+            fontSize: 15,
+            color: "#2A251E",
+            lineHeight: 1.7,
+            maxWidth: 600,
+            margin: "0 auto",
+          }}
+        >
+          Esto es un muestreo. Su respuesta nos ayudar&aacute; a profundizar sobre alguno de estos conceptos u otro diferente que quieran explorar.
+        </p>
+      </div>
+
       {/* Footer */}
       <footer
         className="r-footer"

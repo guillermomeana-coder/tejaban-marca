@@ -266,6 +266,45 @@ export default function LogoVisual({ logoId, size = 80 }: LogoVisualProps) {
       );
     }
 
+    case "6g": { // Bloques - stacked color blocks with big bold text
+      const g = Math.max(2, size * 0.025);
+      const px = size * 0.06;
+      const py = size * 0.035;
+      const fs = size * 0.15;
+      const dark = { position: "absolute" as const, inset: 0, background: "rgba(0,0,0,0.35)", pointerEvents: "none" as const };
+      const veryDark = { position: "absolute" as const, inset: 0, background: "rgba(0,0,0,0.55)", pointerEvents: "none" as const };
+      const txt: React.CSSProperties = { fontFamily: "var(--font-montserrat), sans-serif", fontWeight: 900, fontSize: fs, color: "#F3F1EA", lineHeight: 1, position: "relative", zIndex: 1 };
+      return (
+        <div style={{ display: "flex", flexDirection: "column", gap: g, alignItems: "flex-start" }}>
+          {/* Row 1: EL + icon */}
+          <div style={{ display: "flex", gap: g }}>
+            <div style={{ background: color, padding: `${py}px ${px}px`, position: "relative", display: "flex", alignItems: "center" }}>
+              <div style={dark} />
+              <span style={txt}>EL</span>
+            </div>
+            <div style={{ width: size * 0.18, background: color, position: "relative", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <div style={dark} />
+              <div style={{ position: "relative", zIndex: 1, width: size * 0.09, height: size * 0.13, background: "#F3F1EA", WebkitMask: "url(/svgs/tj-icono.svg) center/contain no-repeat", mask: "url(/svgs/tj-icono.svg) center/contain no-repeat" }} />
+            </div>
+          </div>
+          {/* Row 2: TEJA */}
+          <div style={{ background: color, padding: `${py}px ${px}px`, alignSelf: "stretch" }}>
+            <span style={txt}>TEJA</span>
+          </div>
+          {/* Row 3: BAN + BY MIGUEL'S */}
+          <div style={{ display: "flex", gap: g, alignSelf: "stretch" }}>
+            <div style={{ background: color, padding: `${py}px ${px}px`, flex: 1 }}>
+              <span style={txt}>BAN</span>
+            </div>
+            <div style={{ background: color, padding: `${py}px ${px * 0.8}px`, position: "relative", display: "flex", alignItems: "center" }}>
+              <div style={veryDark} />
+              <span style={{ ...txt, fontSize: size * 0.05, fontWeight: 700, letterSpacing: "0.08em", whiteSpace: "nowrap" }}>BY MIGUEL&apos;S</span>
+            </div>
+          </div>
+        </div>
+      );
+    }
+
     case "6f": // Firma - serif name + cursive "by Miguel's" + subtitle
       return (
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 4 }}>
